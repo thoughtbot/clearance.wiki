@@ -12,7 +12,15 @@ h2. Basics
 h2. Extending Clearance
 
 * "Sign up, sign in by username":http://wiki.github.com/thoughtbot/clearance/sign-up-sign-in-with-user-name
+* Admin section
+* Integrating OpenID
+* Account locking
 
 h2. Gotchas
 
 * "attr_accessible":http://github.com/thoughtbot/clearance/wikis/attr-accessible
+
+h2. Transitioning authentication
+
+* restful_authentication to Clearance
+* "Migrating from 0.3.9 to 0.4.3 schema":http://wiki.github.com/thoughtbot/clearance/migrating-from-039-to-043-schema
