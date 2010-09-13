@@ -73,11 +73,6 @@ The effect is exactly like <code>ActiveRecord::RecordNotFound</code>. In develop
 
 _Note:_ One could argue that Rails could provide a mapping like this for all HTTP status codes, or at least a few more of the most common ones. A patch for another day, perhaps.
 
-h2. What to test, where
-
-* Assert that the <code>ActionController::Forbidden</code> error is raised in your functional (or controller) tests.
-* Assert the response is 403 Forbidden in your acceptance tests with a tool such as "Cucumber":http://github.com/aslakhellesoy/cucumber/tree/master 
-
 h2. Attribution
 
 These ideas were lifted from the good work coming out of the "Merb":http://merbivore.com community. The implementation was driven out through conversations with Tim Pope, Joe Ferris, Mike Burns, and Jason Morrison.
