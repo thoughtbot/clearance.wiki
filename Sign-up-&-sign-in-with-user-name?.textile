@@ -35,3 +35,7 @@ Here are the general steps:
 * Add a test to your user_test file that the authenticate method can use :username with password.
 * Watch it fail, then alter the authenticate method until it passes.
 * All tests should now pass & the feature is implemented.
+
+h2. Example app
+
+Mihai Anca wrote an example app & maintains it at "ropiku/clearance-username":http://github.com/ropiku/clearance-username
