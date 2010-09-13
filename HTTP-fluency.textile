@@ -22,7 +22,8 @@ h2. 403 Forbidden
 
 In laymen's terms:
 
-bq. "The request was a legal request, but the server is refusing to respond to it. Unlike a 401 Unauthorized response, authenticating will make no difference."
+bq. "The request was a legal request, but the server is refusing to respond to it.<br />
+Unlike a 401 Unauthorized response, authenticating will make no difference."
 
 The response is 403 Forbidden "out of the box" with Clearance when:
 
@@ -33,3 +34,21 @@ The response is 403 Forbidden "out of the box" with Clearance when:
 * Any user (including a malicious user) tries to update a user's password without a token.
 * Any user (including a malicious user) tries to edit a user's password without the correct token for the user.
 * Any user (including a malicious user) tries to update a user's password without the correct token for the user.
+
+These are legal requests by someone or something requesting actions in forbidden, exceptional ways. They are not available to any user, regardless of their authentication status. The server should refuse to respond to it.
+
+h2. When to raise errors
+
+Consider a typical edit, show, or destroy action:
+
+    def show
+      @user = User.find(params[:id])
+    end
+
+In the development and test environments, this will raise a <code>ActiveRecord::RecordNotFound</code> error if a User does not exist for the given id. In production, this will return 404 Not Found instead of 500 Internal Server Error.
+
+Rails does this by rescuing the <code>ActiveRecord::RecordNotFound</code> error for *public requests* (for example, staging or production environments). Inside the rescue, it returns the logical status code, :not_found. For *local requests* (for example, development or test environments), the error is not rescued.
+
+
+
+h2. What to test, where
