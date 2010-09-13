@@ -1,0 +1,3 @@
+h2. Roadmap to Rails3
+    * Add Bundler
+    * Add support for testing multiple Rails application (bundler will come handy here for managing gem dependency)
