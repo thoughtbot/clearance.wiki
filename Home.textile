@@ -92,15 +92,6 @@ In app/controllers/sessions_controller.rb:
       end
     end
 
-h2. Routes
-
-    map.with_options :controller => 'sessions'  do |m|
-      m.login  '/login',  :action => 'new'
-      m.logout '/logout', :action => 'destroy'
-    end
-    map.resource :session
-    map.resources :users, :has_one => :password
-
 h2. Views
 
 In app/views/sessions/new.html.erb
