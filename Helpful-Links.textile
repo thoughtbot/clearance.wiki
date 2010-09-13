@@ -1,0 +1,8 @@
+Have a great link about clearance? Edit away and add yours in.
+
+* "Clearance: Rails authentication for developers who write tests":http://giantrobots.thoughtbot.com/2009/2/9/clearance-rails-authentication-for-developers-who-write-tests
+* "Clearance is a Rails engine":http://giantrobots.thoughtbot.com/2009/4/22/clearance-is-a-rails-engine
+* "Using Clearance on Windows":http://www.kleinfelter.com/node/163
+* "How I switched from acts_as_authenticated to Clearance":http://www.echographia.com/blog/2009/05/23/how-i-switched-from-acts_as_authenticated-to-clearance/
+* "How to Add Simple Permissions into your Simple App":http://railstips.org/2009/4/20/how-to-add-simple-permissions-into-your-simple-app-also-thoughtbot-rules
+* "Sign in with username":http://tumblelog.slobodankovacevic.com/post/97134925/clearance-login-with-username
