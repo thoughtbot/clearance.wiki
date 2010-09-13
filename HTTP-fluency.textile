@@ -1,15 +1,15 @@
-Clearance tries to be fluent in HTTP. That means a few things:
+"Clearance":http://giantrobots.thoughtbot.com/2009/2/9/clearance-rails-authentication-for-developers-who-write-tests tries to be fluent in HTTP. That means a few things:
 
 * Know when to return which HTTP status codes.
 * Know when to raise errors.
 
-h2. "401 Unauthorized":http://en.wikipedia.org/wiki/List_of_HTTP_status_codes#4xx_Client_Error
+h2. 401 Unauthorized
 
-In laymen's terms:
+In layman's terms:
 
 bq. "Specifically for use when authentication is possible but has failed or not yet been provided."
 
-The response is 401 Unauthorized "out of the box" with Clearance when:
+The response is "401 Unauthorized":http://en.wikipedia.org/wiki/List_of_HTTP_status_codes#4xx_Client_Error "out of the box" with Clearance when:
 
 * A user tries to sign in with bad credentials.
 * A user without confirmed email tries to sign in.
@@ -18,24 +18,24 @@ If you protect an action with <code>before_filter :authenticate</code> in your a
 
 * A user who is not signed in tries to access that action.
 
-h2. "403 Forbidden":http://en.wikipedia.org/wiki/HTTP_403
+h2. 403 Forbidden
 
-In laymen's terms:
+In layman's terms:
 
 bq. "The request was a legal request, but the server is refusing to respond to it.<br />
 Unlike a 401 Unauthorized response, authenticating will make no difference."
 
-The response is 403 Forbidden "out of the box" with Clearance when:
+<img src="http://giantrobots.thoughtbot.com/assets/2009/2/22/forbdden_kiss.jpg" style="float:right;" />The response is "403 Forbidden":http://en.wikipedia.org/wiki/HTTP_403 "out of the box" with Clearance when:
 
-* Any user (including a malicious user) tries to confirm a user with confirmed email.
-* Any user (including a malicious user) tries to confirm a user without a token.
-* Any user (including a malicious user) tries to confirm a user without the correct token for an unconfirmed user.
-* Any user (including a malicious user) tries to edit a user's password without a token.
-* Any user (including a malicious user) tries to update a user's password without a token.
-* Any user (including a malicious user) tries to edit a user's password without the correct token for the user.
-* Any user (including a malicious user) tries to update a user's password without the correct token for the user.
+* A user tries to confirm a user with confirmed email.
+* A user tries to confirm a user without a token.
+* A user tries to confirm a user without the correct token for an unconfirmed user.
+* A user tries to edit a user's password without a token.
+* A user tries to update a user's password without a token.
+* A user tries to edit a user's password without the correct token for the user.
+* A user tries to update a user's password without the correct token for the user.
 
-These are legal requests by someone or something requesting actions in forbidden, exceptional ways. They are not available to any user, regardless of their authentication status. The server should refuse to respond to it.
+These are legal requests by someone or something (maybe a malicious user) requesting actions in forbidden, exceptional ways. They are not available to any user, regardless of their authentication status. The server should refuse to respond to it.
 
 h2. When to raise errors
 
@@ -80,4 +80,6 @@ h2. What to test, where
 
 h2. Attribution
 
-These ideas were lifted from the good work coming out of the "Merb":http://merbivore.com community.
+These ideas were lifted from the good work coming out of the "Merb":http://merbivore.com community. The implementation was driven out through conversations with Tim Pope, Joe Ferris, Mike Burns, and Jason Morrison.
+
+"Clearance is on github":http://github.com/thoughtbot/clearance.
