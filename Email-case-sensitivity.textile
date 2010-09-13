@@ -1,4 +1,4 @@
-When a User signs up using Clearance, their email is stored in the case they enter. By default, the email column is a simple string type. It does not use the :binary option provided by Rails.
+When a User signs up using Clearance, their email is stored in the case they enter. By default, the email column is a simple string type. It does not use the <code>:binary</code> option provided by Rails.
 
 This means that all MySQL SELECTs on email are *case-insenstive*. So when a User signs in, even if they type a different case than is actually stored, MySQL will *still find their email*.
 
