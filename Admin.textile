@@ -1,0 +1,5 @@
+Adding roles such as "admin" is outside the scope of Clearance. However, it is easy to add an admin section.
+
+h2. Example implementations
+
+* "jerry/clearance_admins":http://github.com/jerry/clearance_admins
