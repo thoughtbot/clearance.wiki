@@ -4,15 +4,15 @@ Clearance is a Rails engine but it also asks the developer to include two module
 
 Application controller example:
 
-    class ApplicationController < ActionController::Base
-       include Clearance::Authentication
-    end
+<pre><code>class ApplicationController < ActionController::Base
+  include Clearance::Authentication
+end</code></pre>
 
 User model example:
 
-    class User < ActiveRecord::Base
-      include Clearance::User
-    end
+<pre><code>class User < ActiveRecord::Base
+  include Clearance::User
+end</code></pre>
 
 h2. The migration    
 
@@ -24,26 +24,26 @@ Clearance will add these routes:
 
 Users:
 
-    get 'users/new'
-    post 'users'
+<pre><code>get 'users/new'
+post 'users'</code></pre>
 
 Confirmations:
 
-    get 'users/:user_id/confirmation/new'
-    post 'users/:user_id/confirmation'
+<pre><code>get 'users/:user_id/confirmation/new'
+post 'users/:user_id/confirmation'</code></pre>
 
 Session:
 
-    get 'session/new'
-    post 'session'
-    delete 'session'
+<pre><code>get 'session/new'
+post 'session'
+delete 'session'</code></pre>
 
 Passwords:
 
-    get 'users/:user_id/password/new'
-    post 'users/:user_id/password'
-    get 'users/:user_id/password/edit'
-    put 'users/:user_id/password'
+<pre><code>get 'users/:user_id/password/new'
+post 'users/:user_id/password'
+get 'users/:user_id/password/edit'
+put 'users/:user_id/password'</code></pre>
 
 h2. The flash
 
