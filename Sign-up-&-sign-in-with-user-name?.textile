@@ -1,0 +1,23 @@
+One of the design decisions in Clearance is the lack of a username. Clearance dictates an email address & password are used for authentication.
+
+h2. Why?
+
+Your email address is a unique identifier. Requiring users to create an additional username for authentication is inviting the following headaches:
+
+* I sign up for your new web app & request the username "Croaky".
+* It's taken. Aggravated, I try "dancroak", my other most common username.
+* It's taken! Now I try "dancroak13" or "lawless" or some other uncommon, less-memorable name.
+* A month goes by. I return to sign in & have no idea what username I used.
+
+h2. Flexibility
+
+Not all web apps need a username, but some do. Consider Twitter. Your username is a crucial part of the system.
+
+While Clearance will never include the username feature, it is flexible enough for you to add this feature to your authentication system.
+
+h2. How to add username sign in
+
+Here are the general steps:
+
+* Don't change the sign in form's text fields. Only change the label for the email field to read "Email or username".
+* 
