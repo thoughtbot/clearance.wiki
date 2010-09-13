@@ -12,6 +12,7 @@ To protect your controllers with authentication add:
 
     class ProtectedController < ApplicationController
       before_filter :authenticate
+    end
 
 The filter will ensure that only authenticated users can access the controller. If someone who's not signed in tries to access a protected action: 
 
@@ -53,12 +54,10 @@ Actions that redirect (create, update, and destroy) in Clearance controllers are
 
     class SessionsController < ApplicationController
       include Clearance::App::Controllers::SessionsController
-      
       private
-      
-        def url_after_create
-          new_blog_post_path
-        end
+      def url_after_create
+        new_blog_post_path
+      end
     end
 
 There are similar methods in other controllers as well:
@@ -78,12 +77,10 @@ Clearance has a method named sign_user_in that you can overwrite with that logic
 
     class ApplicationController < ActionController::Base
       include Clearance::App::Controllers::ApplicationController
-      
       private
-        
-        def sign_user_in(user)
-          # store current time to display "last signed in at" message
-          user.update_attribute(:last_signed_in_at, Time.now)
-          sign_in(user)
-        end
+      def sign_user_in(user)
+        # store current time to display "last signed in at" message
+        user.update_attribute(:last_signed_in_at, Time.now)
+        sign_in(user)
+      end
     end 
