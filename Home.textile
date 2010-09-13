@@ -9,6 +9,10 @@ h2. Basics
 * "Installation":http://github.com/thoughtbot/clearance/wikis/installation
 * "Usage":http://github.com/thoughtbot/clearance/wikis/usage
 
+h2. Extending Clearance
+
+* "Sign up, sign in by username":http://wiki.github.com/thoughtbot/clearance/sign-up-sign-in-with-user-name
+
 h2. Gotchas
 
 * "attr_accessible":http://github.com/thoughtbot/clearance/wikis/attr-accessible
