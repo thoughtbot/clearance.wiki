@@ -18,7 +18,7 @@ h2. Extending Clearance
 
 h2. Gotchas
 
-* "attr_accessible":http://github.com/thoughtbot/clearance/wikis/attr-accessible
+* "attr_accessible":http://github.com/thoughtbot/clearance/wikis/attr_accessible
 
 h2. Transitioning authentication
 
