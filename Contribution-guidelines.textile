@@ -1,5 +1,4 @@
 h2. How To Contribute
-<br />
     * Fork the project
     * Create a topic branch for what you’re working on (@git checkout -b awesome_feature@)
     * Commit away, push that up (@git push your_remote awesome_feature@)
