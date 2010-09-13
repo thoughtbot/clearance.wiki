@@ -2,43 +2,36 @@ If you have used an older version of Clearance and wish to upgrade your app to v
 
 h2. Clean up your system
 
-<pre><code>
-sudo gem uninstall clearance
-</code></pre>
+<pre><code>sudo gem uninstall clearance</code></pre>
 
 Uninstall all versions.
 
 h2. The gem is now on Gemcutter
 
-No surprise obviously, just put this snippet in your config/environment.rb file
-<pre><code>
-config.gem 'clearance', :version => '0.8.5'
-</code></pre>
+No surprise obviously, just put this snippet in your config/environment.rb file:
+
+<pre><code>config.gem 'clearance', :version => '0.8.5'</code></pre>
 
 h2. Run generator
 
 As the README states, run the following in console:
-<pre><code>
-rake db:migrate
-script/generate clearance
-</code></pre>
+<pre><code>rake db:migrate
+script/generate clearance</code></pre>
 
 Just note, that at the time of writing, it didn't fully work for me as it hung up at the migration stage of the script.  As long as you get the initializer and the routes put into your system you should be good to continue below.
 
 h2. The migration columns have changed
 
 Generate a migration file using
-<pre><code>
-script/generate migration ChangeAndAddColumnsToUsers
-</code></pre>
+
+<pre><code>script/generate migration ChangeAndAddColumnsToUsers</code></pre>
 
 You'll notice we got rid of the token_expires_at column.  It hadn't hurt my deployment to my app, but your mileage may vary. feel free to delete that line if you are scared it will hurt something.
 
 h2.  attr_accessible is NO LONGER in the Clearance User Model
 
 Since it has been removed, you can add that line to your existing User model.  E.g.,
-<pre><code>
-attr_accessible :email, :password, :password_confirmation
-</code></pre>
+
+<pre><code>attr_accessible :email, :password, :password_confirmation</code></pre>
 
 If Clearance is giving you mass assignment errors, this snippet above answers the "why" they are happening.
