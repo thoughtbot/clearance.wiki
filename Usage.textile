@@ -2,9 +2,9 @@ h2. Usage: basic workflow
 
 Rails authentication with Clearance uses the standard approach thoughtbot and our clients have agreed upon. 
 
-Users register (UsersController) using an email address and a password (User model). They get an email (ClearanceMailer) with a confirmation link to confirm their registration (ConfirmationController).
+Users sign up (UsersController) using an email address and a password (User model). They get an email (ClearanceMailer) with a confirmation link to confirm their registration (ConfirmationController).
 
-Registered users can sign in and out (SessionsController). If they forget their password, they request an email (ClearanceMailer) containing a link to change it (PasswordsController). 
+Users can sign in and out (SessionsController). If they forget their password, they request an email (ClearanceMailer) containing a link to change it (PasswordsController). 
 
 h2. Usage: actions which require an authenticated user
 
@@ -62,7 +62,7 @@ Actions that redirect (create, update, and destroy) in Clearance controllers are
 
 There are similar methods in other controllers as well:
 
-    UsersController#url_after_create (register)
+    UsersController#url_after_create (sign up)
     SessionsController#url_after_create (sign in)
     SessionsController#url_after_destroy (sign out)
     PasswordsController#url_after_create (password request)
