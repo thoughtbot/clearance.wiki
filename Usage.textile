@@ -1,39 +1,43 @@
 h2. Requiring clearance in your controllers
 
-    class WidgetsControllerTest < ActionController::TestCase
-      signed_in_user_context do
-        context 'GET to index' do
-          setup do
-            get :index
-          end
-          should_assign_to :widgets
-        end
+<pre><code>class WidgetsControllerTest < ActionController::TestCase
+  signed_in_user_context do
+    context 'GET to index' do
+      setup do
+        get :index
       end
-      public_context do
-        context 'GET to index' do
-          setup do
-            get :index
-          end
-          should_deny_access
-        end
-      end
+      should_assign_to :widgets
     end
+  end
 
-    class WidgetsController < ApplicationController
-      before_filter :authenticate
-      def index
-        @widgets = Widget.all
+  public_context do
+    context 'GET to index' do
+      setup do
+        get :index
       end
+      should_deny_access
     end
+  end
+end
+
+class WidgetsController < ApplicationController
+  before_filter :authenticate
+
+  def index
+    @widgets = Widget.all
+  end
+end
+</code></pre>
 
 h2. Usage: mass assignment
 
 Please note that all User attributes except email, password and password_confirmation are protected from mass assignment by default. Use attr_accessible to enable it for your custom attributes.
 
-    class User < ActiveRecord::Base
-      include Clearance::App::Models::User
-      attr_accessible :first_name, :last_name
-    end
+<pre><code>class User < ActiveRecord::Base
+  include Clearance::App::Models::User
+  attr_accessible :first_name, :last_name
+end
+</code></pre>
 
 h2. Usage: when bad things happen to good users
 
