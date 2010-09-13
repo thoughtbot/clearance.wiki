@@ -1,0 +1,109 @@
+Out of the box, Clearance 0.5.5 doesn't ship with support for invitation codes. This wiki entry will describe an approach to implementing invitation codes on Clearance 0.5.5 and Rails 2.3.2.1. The techniques described here were developed while building s3analytics.com and will cover:
+
+* Why invitation codes are useful
+* Requiring an invite code
+* Testing the User creation process
+
+h2. Why invitation codes are useful
+
+In layman's terms:
+
+Invitation codes are useful for controlling the number of accounts created in a new web service. This is especially important since it will allow a team to roll out fixes and enhancements and respond to user feedback in a timely fashion, ultimately delivering users the best possible experience.
+
+By default, Clearance let's anyone sign up for a new account. The next two sections will describe how to override that behavior.
+
+h2. Requiring an invite code
+
+Users require a redeemable Invite to successfully register an account.
+
+1. Create an "invite" resource. In a Rails application, run:
+
+bq. ./script/generate scaffold invite
+
+2. Open up the migration and add the following fields and indexes:
+
+<pre><code>t.string :firstname
+t.string :lastname
+t.string :email
+t.string :invite_code, :limit => 40
+t.datetime :invited_at
+t.datetime :redeemed_at
+</code></pre>
+
+<pre><code>add_index :invites, [:id, :email]
+add_index :invites, [:id, :invite_code]
+</code></pre>
+
+In layman's terms:
+
+An Invite may only be redeemed once. It keeps track of when an Invite was delivered and when it was redeemed. See how I've further "customized the Invite":http://gist.github.com/90543
+
+Run the migration:
+
+bq. rake db:migrate
+
+3. Once we have the Invite model in place, we'll need to modify the existing InvitesController to lockdown actions, send emails, and list invites.
+
++Lockdown admin actions+
+
+Since we have the rule that anyone should be able to create Invites, but only Admins may modify or delete them, one quick and dirty way we can lock the controller down is with a <code>before_filter</code>, like so:
+
+    before_filter :access_for_admin, :except => [:new, :create]
+
+Where the <code>access_for_admin</code> method contains logic that enforces an admin policy on a resource. i.e. it uses HTTP 401, or ensures a user has the correct ACL.
+
++Sending emails+
+
+To send emails, we'll need to add a few routes: <code>send_invitation</code> and <code>redeem_invitation</code>:
+
+    map.send_invitation '/send_invitation/:id', :controller => "invites", :action => "send_invitation"
+    map.redeem_invitation '/signup/:invite_code', :controller => 'users', :action => 'new'
+
+Where the <code>send_invitation</code> action looks like this:
+
+    def send_invitation
+      @invite = Invite.find(params[:id])
+      @invite.invite!
+      ClearanceMailer.deliver_invitation(@invite)
+      flash[:notice] = "Invite sent to #{@invite.email}"
+      redirect_to(invites_url)
+    end
+
+And <code>ClearanceMailer</code>'s <code>invitation</code> method looks like this:
+
+    def invitation(invite)
+      from       DO_NOT_REPLY
+      recipients invite.email
+      subject    "Welcome to S3 Analytics"
+      body       :invite => invite
+    end
+
+And the corresponding HTML partial is a friendly email containing a URL to the invite redemption page:
+
+    <%= redeem_invitation_url(@invite.invite_code) %>
+
++Listing invites+
+
+To list invites, we're going to add an additional column to the index view on the InvitesController. In Haml:
+
+    %td
+      - if invite.invited?
+        Invited
+      - else
+        = link_to 'Invite', send_invitation_path(invite), :confirm => 'Send invitation? ', :method => :post
+
+4. Once we have the emails in place, we'll need to modify the existing <code>UsersController</code> to support invitation based registrations.  We do this by overriding the <code>create</code> action ("See related Gist":http://gist.github.com/85380):
+
+5. And finally, we'll add a form which invites visitors to enter their name and email. I left this bit out since it's pretty much a boilerplate Rails form helper.
+
+h2. Testing the registration process
+
+Overriding the <code>UsersController</code>'s <code>create</code> method, will break a bunch of Clearance's built-in User controller tests.  To stop this from happening, we need to monkey-patch the related test in Clearance and add our own customized tests in.
+
+To see how that's done, check out the "UsersControllerTest gist":http://gist.github.com/85381.
+
+This technique overrides an internal Clearance method called <code>should_create_user_successfully</code>, which will cease to work if Clearance changes it's internal method calls.  As I mentioned in "this Clearance thread":http://groups.google.com/group/thoughtbot-clearance/browse_thread/thread/ffa78cf51135c410, this method is kind of hackety, but considering the options, a reasonable compromise.
+
+h2. Attribution
+
+This idea was lifted from "S3 Analytics":http://s3analytics.com and written up by "Marc Chung":http://blog.marcchung.com.
