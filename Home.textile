@@ -12,7 +12,7 @@ h2. Basics
 h2. Extending Clearance
 
 * "Sign up, sign in by username":http://wiki.github.com/thoughtbot/clearance/sign-up-sign-in-with-user-name
-* Admin section
+* "Admin section":http://wiki.github.com/thoughtbot/clearance/admin
 * Integrating OpenID
 * Account locking
 
