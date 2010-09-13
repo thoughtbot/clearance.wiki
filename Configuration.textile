@@ -1,10 +1,6 @@
 h2. How To Configure Clearance in your app
 
-h3. Where?
-Clearance's configuration lives in initializers/clearance.rb file. 
-
-h3. What?
-You can configure:
+Clearance's configuration lives in initializers/clearance.rb file. You can configure:
 * mailer_sender i.e. address from where the e-mail goes out.
 * cookie_expiration time in a block.
 
