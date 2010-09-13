@@ -1,4 +1,4 @@
-<h1 style="background: url('http://thoughtbot.widgetfinger.com/assets/11/original/icon-clearance60.gif') no-repeat; padding-left: 65px; height: 70px; padding-top: 12px !important;">clearance</h1>
+<h1 style="background: url('http://media.tumblr.com/1TEAMALpseh5xzf0Jt6bcwSMo1_400.png') no-repeat; padding-left: 65px; height: 70px; padding-top: 12px !important;">clearance</h1>
 
 Rails authentication with email & password.
 
@@ -20,13 +20,11 @@ h2. Extending Clearance
 
 h2. Gotchas
 
-* "attr_accessible":http://github.com/thoughtbot/clearance/wikis/attr_accessible
 * "Email case sensitivity":http://wiki.github.com/thoughtbot/clearance/email-case-sensitivity
 
 h2. Transitioning authentication
 
 * "restful_authentication to Clearance":http://wiki.github.com/thoughtbot/clearance/restful_authentication-to-clearance
-* "Migrating from 0.3.9 to 0.4.3 schema":http://wiki.github.com/thoughtbot/clearance/migrating-from-039-to-043-schema
 
 h2. Questions?
 
