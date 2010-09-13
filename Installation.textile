@@ -7,7 +7,7 @@ In config/environment.rb:
     config.gem "thoughtbot-clearance", 
       :lib     => 'clearance', 
       :source  => 'http://gems.github.com', 
-      :version => '0.6.1'
+      :version => '0.6.2'
 
 Vendor the gem:
 
