@@ -27,7 +27,7 @@ h2. Gotchas
 
 h2. Transitioning authentication
 
-* restful_authentication to Clearance
+* "restful_authentication to Clearance":http://wiki.github.com/thoughtbot/clearance/restful_authentication-to-clearance
 * "Migrating from 0.3.9 to 0.4.3 schema":http://wiki.github.com/thoughtbot/clearance/migrating-from-039-to-043-schema
 
 h2. Questions?
