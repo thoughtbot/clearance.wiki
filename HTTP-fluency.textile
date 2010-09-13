@@ -27,7 +27,6 @@ Unlike a 401 Unauthorized response, authenticating will make no difference."
 
 <img src="http://giantrobots.thoughtbot.com/assets/2009/2/22/forbdden_kiss.jpg" style="float:right; padding: 5px;" />The response is "403 Forbidden":http://en.wikipedia.org/wiki/HTTP_403 "out of the box" with Clearance when:
 
-* A user tries to confirm a user with confirmed email.
 * A user tries to confirm a user without a token.
 * A user tries to confirm a user without the correct token for an unconfirmed user.
 * A user tries to edit a user's password without a token.
