@@ -20,6 +20,7 @@ h2. Extending Clearance
 h2. Gotchas
 
 * "attr_accessible":http://github.com/thoughtbot/clearance/wikis/attr_accessible
+* "Email case sensitivity":http://wiki.github.com/thoughtbot/clearance/email-case-sensitivity
 
 h2. Transitioning authentication
 
