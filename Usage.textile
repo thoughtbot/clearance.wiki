@@ -1,37 +1,3 @@
-h2. Usage: basic workflow
-
-Rails authentication with Clearance uses the standard approach thoughtbot and our clients have agreed upon. 
-
-Users sign up (UsersController) using an email address and a password (User model). They get an email (ClearanceMailer) with a confirmation link to confirm their registration (ConfirmationController).
-
-Users can sign in and out (SessionsController). If they forget their password, they request an email (ClearanceMailer) containing a link to change it (PasswordsController). 
-
-h2. Usage: actions which require an authenticated user
-
-To protect your controllers with authentication add:
-
-    class ProtectedController < ApplicationController
-      before_filter :authenticate
-    end
-
-The filter will ensure that only authenticated users can access the controller. If someone who's not signed in tries to access a protected action: 
-
-* the URL is stored in the session, 
-* the user is redirected to sign in page, and
-* after successful authentication will be be redirected back to that URL.
-
-h2. Usage: signed_in?, current_user
-
-Clearance provides two methods that can be used in controllers, helpers, and views to check if current user is authenticated and get the actual user: 
-
-* signed_in?
-* current_user
-   
-    <% if signed_in? -%>
-      Hello, <%= current_user.name %>!
-    <% else -%>
-      Please <%= link_to 'Sign in', new_session_path %>
-    <% end -%>
     
 h2. Usage: mass assignment
 
@@ -41,6 +7,15 @@ Please note that all User attributes except email, password and password_confirm
       include Clearance::App::Models::User
       attr_accessible :first_name, :last_name
     end
+
+h2. Usage: when bad things happen to good users
+
+Clearance is HTTP fluent. If someone tries to hack the URLs for passwords or confirmations actions, they will be met with a 403 Forbidden HTTP status code. Internally, the Rails app will raise a ApplicationController::Forbidden error. This is a custom error in Clearance.
+
+Layman's 403 Forbidden definition:
+
+    "The request was a legal request, but the server is refusing to respond to it. 
+     Unlike a 401 Unauthorized response, authenticating will make no difference."
 
 h2. Hooks: return_to parameter
 
