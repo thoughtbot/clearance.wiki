@@ -50,6 +50,7 @@ Rails does this by rescuing the <code>ActiveRecord::RecordNotFound</code> error 
 
 Rails provides similar functionality for other errors:
 
+<pre><code>
     'ActionController::RoutingError'             => :not_found,
     'ActionController::UnknownAction'            => :not_found,
     'ActiveRecord::RecordNotFound'               => :not_found,
@@ -59,6 +60,7 @@ Rails provides similar functionality for other errors:
     'ActionController::MethodNotAllowed'         => :method_not_allowed,
     'ActionController::NotImplemented'           => :not_implemented,
     'ActionController::InvalidAuthenticityToken' => :unprocessable_entity
+</code></pre>
 
 This maps errors to HTTP status codes.
 
