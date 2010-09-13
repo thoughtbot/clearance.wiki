@@ -48,14 +48,14 @@ If you have a shortcut route like this:
 <pre>code>map.with_options :controller => 'sessions'  do |m|
   m.sign_in  '/sign_in',  :action => 'new'
   m.sign_out '/sign_out', :action => 'destroy'
-end</code>
+end</code></pre>
 
 Change it to:
 
 <pre>code>map.with_options :controller => 'clearance/sessions'  do |m|
   m.sign_in  '/sign_in',  :action => 'new'
   m.sign_out '/sign_out', :action => 'destroy'
-end</code>
+end</code></pre>
 
 h2. Tests
 
