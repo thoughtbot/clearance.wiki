@@ -43,6 +43,20 @@ h2. Routes
 
 Check the <code>config/routes.rb</code> file in Clearance. Remove any routes in your app that are included by Clearance.
 
+If you have a shortcut route like this:
+
+<pre>code>map.with_options :controller => 'sessions'  do |m|
+  m.sign_in  '/sign_in',  :action => 'new'
+  m.sign_out '/sign_out', :action => 'destroy'
+end</code>
+
+Change it to:
+
+<pre>code>map.with_options :controller => 'clearance/sessions'  do |m|
+  m.sign_in  '/sign_in',  :action => 'new'
+  m.sign_out '/sign_out', :action => 'destroy'
+end</code>
+
 h2. Tests
 
 In test/test_helper.rb, delete:
