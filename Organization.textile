@@ -14,7 +14,7 @@ User model example:
   include Clearance::User
 end</code></pre>
 
-h2. The migration    
+<h2>The migration</h2>
 
 The generator will also create a migration to add a "users" table and run it. If the table already exists in the database, the migration will just add fields and indexes that are missing and required by Clearance. If the migration fails, the generator will revert all changes back.
 
