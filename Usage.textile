@@ -1,26 +1,39 @@
-h2. Protect controller actions
+h2. Write your own tests with Clearance's helpers
+
+<code>sign_in_as</code>, <code>sign_out</code>, <code>should_be_signed_in_as</code>, <code>should_not_be_signed_in</code>, <code>should_deny_access</code>, <code>signed_in_user_context</code>, and more helpers are available in your test suite. Look in vendor/gems/clearance/shoulda_macros for the full list.
+
+<pre><code>context "when signed in on GET to new" do
+  setup do
+    @user = Factory(:email_confirmed_user)
+    sign_in_as @user
+    get :new
+  end
+  should_be_signed_in_as { @user }
+end</code></pre>
+
+h2. Authenticate users for controller actions
+
+Clearance provides shoulda macros such as <code>signed_in_user_context</code>, <code>public_context</code>, and <code>should_deny_access</code>. Most of them are currently Test::Unit-specific.
 
 <pre><code>class WidgetsControllerTest < ActionController::TestCase
   signed_in_user_context do
     context 'GET to index' do
-      setup do
-        get :index
-      end
+      setup { get :index }
       should_assign_to :widgets
     end
   end
 
   public_context do
     context 'GET to index' do
-      setup do
-        get :index
-      end
+      setup { get :index }
       should_deny_access
     end
   end
-end
+end</code></pre>
 
-class WidgetsController < ApplicationController
+If you want to authenticate users for a controller action, use the <code>authenticate</code> method in a <code>before_filter</code>.
+
+<pre><code>class WidgetsController < ApplicationController
   before_filter :authenticate
 
   def index
@@ -29,7 +42,7 @@ class WidgetsController < ApplicationController
 end
 </code></pre>
 
-h2. Usage: mass assignment
+h2. Mass assignment
 
 Please note that all User attributes except email, password and password_confirmation are protected from mass assignment by default. Use attr_accessible to enable it for your custom attributes.
 
@@ -47,7 +60,7 @@ To specify where to redirect a user (say you want to have a sign in form on ever
 
 h2. Hooks: url_after_create, url_after_update, url_after_destroy
 
-Actions that redirect (create, update, and destroy) in Clearance controllers are customizable. If you want to redirect a user to a specific route after signing in, overwrite the "url_after_create" method in the SessionsController:
+Actions that redirect (create, update, and destroy) in Clearance controllers are customizable. If you want to redirect a user to a specific route after signing in, overwrite the "url_after_create" method:
 
 <pre><code>class SessionsController < Clearance::SessionsController
   private
@@ -83,16 +96,3 @@ Clearance has a method named sign_user_in that you can overwrite with that logic
     end
 end
 </code></pre>
-
-h2. Write your own tests with Clearance's helpers
-
-sign_in_as, sign_out, should_be_signed_in_as, should_not_be_signed_in, should_deny_access, signed_in_user_context, and more helpers are available in your test suite. Look in vendor/gems/clearance/shoulda_macros for the full list.
-
-<pre><code>context "when signed in on GET to new" do
-  setup do
-    @user = Factory(:email_confirmed_user)
-    sign_in_as @user
-    get :new
-  end
-  should_be_signed_in_as { @user }
-end</code></pre>
