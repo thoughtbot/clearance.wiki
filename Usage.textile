@@ -45,28 +45,27 @@ Clearance is HTTP fluent. If someone tries to hack the URLs for passwords or con
 
 Layman's 403 Forbidden definition:
 
-    "The request was a legal request, but the server is refusing to respond to it. 
-     Unlike a 401 Unauthorized response, authenticating will make no difference."
+bq. "The request was a legal request, but the server is refusing to respond to it. Unlike a 401 Unauthorized response, authenticating will make no difference."
 
 h2. Hooks: return_to parameter
 
 To specify where to redirect a user (say you want to have a sign in form on every page and redirect the user to the same page) after he/she signs in, you can add a "return_to" parameter to the request (thanks to "Phillippe":http://www.sivarg.com/2009/01/clearance-coming-from-where-your-were.html for the tip):
 
-    <% form_for :session, :url => session_path(:return_to => request.request_uri) do |form| %>
+<code><% form_for :session, :url => session_path(:return_to => request.request_uri) do |form| %></code>
 
 h2. Hooks: url_after_create, url_after_update, url_after_destroy
 
 Actions that redirect (create, update, and destroy) in Clearance controllers are customizable. If you want to redirect a user to a specific route after signing in, overwrite the "url_after_create" method in the SessionsController:
 
-    class SessionsController < ApplicationController
-      include Clearance::App::Controllers::SessionsController
+<pre><code>class SessionsController < ApplicationController
+  include Clearance::App::Controllers::SessionsController
 
-      private
-
-        def url_after_create
-          new_blog_post_path
-        end
+  private
+    def url_after_create
+      new_blog_post_path
     end
+end
+</code></pre>
 
 There are similar methods in other controllers as well:
 
@@ -83,17 +82,17 @@ Say you want to add a last_signed_in_at attribute to your User model. You would 
 
 Clearance has a method named sign_user_in that you can overwrite with that logic. Be sure to call sign_in(user) at the end (and write tests!).
 
-    class ApplicationController < ActionController::Base
-      include Clearance::App::Controllers::ApplicationController
+<pre><code>class ApplicationController < ActionController::Base
+  include Clearance::App::Controllers::ApplicationController
 
-      private
-
-        def sign_user_in(user)
-          # store current time to display "last signed in at" message
-          user.update_attribute(:last_signed_in_at, Time.now)
-          sign_in(user)
-        end
-    end 
+  private
+    def sign_user_in(user)
+      # store current time to display "last signed in at" message
+      user.update_attribute(:last_signed_in_at, Time.now)
+      sign_in(user)
+    end
+end
+</code></pre>
 
 h2. Write your own tests with Clearance's helpers
 
