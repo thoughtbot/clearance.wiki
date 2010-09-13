@@ -6,7 +6,7 @@ Rails authentication with email & password.
 
 h2. Basics
 
-* "Installation":http://github.com/thoughtbot/clearance/wikis/installation
+* "Installation":http://github.com/thoughtbot/clearance (in the README)
 * "Usage":http://github.com/thoughtbot/clearance/wikis/usage
 * "Organization":http://github.com/thoughtbot/clearance/wikis/organization
 * "Cucumber features":http://github.com/thoughtbot/clearance/wikis/cucumber-features
