@@ -2,30 +2,6 @@ h2. Cucumber Features
 
 As your app evolves, you want to know that authentication still works. Clearance's opinion is that you should test its integration with your app using "Cucumber":http://cukes.info/.
 
-In config/environments/test.rb:
-
-<pre>
-config.gem 'webrat',
-  :version => '>= 0.4.5'
-config.gem 'cucumber',
-  :version => '>= 0.3.11'
-config.gem 'thoughtbot-factory_girl',
-  :lib     => 'factory_girl',
-  :source  => "http://gems.github.com", 
-  :version => '1.2.1'
-</pre>
-
-Vendor the gems:
-
-<pre>
-rake gems:install RAILS_ENV=test
-rake gems:unpack  RAILS_ENV=test
-</pre>
-
-We don't vendor nokogiri due to its native extensions, so install it normally on your machine:
-
-@sudo gem install nokogiri@
-
 Run the Cucumber generator (if you haven't already) and Clearance's feature generator:
 
 <pre>
