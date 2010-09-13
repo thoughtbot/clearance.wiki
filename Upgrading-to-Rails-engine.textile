@@ -35,6 +35,10 @@ end</code></pre>
 
 Otherwise, delete it. Same for SessionsController, although it is more likely that you can completely delete the SessionsController and app/views/sessions directory in your app.
 
+h2. Routes
+
+Check the <code>config/routes.rb</code> file in Clearance. Remove any routes in your app that are included by Clearance.
+
 h2. Tests
 
 In test/test_helper.rb, delete:
