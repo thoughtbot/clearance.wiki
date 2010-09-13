@@ -1,4 +1,4 @@
-h2. Requiring clearance in your controllers
+h2. Protect controller actions
 
 <pre><code>class WidgetsControllerTest < ActionController::TestCase
   signed_in_user_context do
@@ -39,14 +39,6 @@ Please note that all User attributes except email, password and password_confirm
 end
 </code></pre>
 
-h2. Usage: when bad things happen to good users
-
-Clearance is HTTP fluent. If someone tries to hack the URLs for passwords or confirmations actions, they will be met with a 403 Forbidden HTTP status code. Internally, the Rails app will raise a ApplicationController::Forbidden error. This is a custom error in Clearance.
-
-Layman's 403 Forbidden definition:
-
-bq. "The request was a legal request, but the server is refusing to respond to it. Unlike a 401 Unauthorized response, authenticating will make no difference."
-
 h2. Hooks: return_to parameter
 
 To specify where to redirect a user (say you want to have a sign in form on every page and redirect the user to the same page) after he/she signs in, you can add a "return_to" parameter to the request (thanks to "Phillippe":http://www.sivarg.com/2009/01/clearance-coming-from-where-your-were.html for the tip):
@@ -57,9 +49,7 @@ h2. Hooks: url_after_create, url_after_update, url_after_destroy
 
 Actions that redirect (create, update, and destroy) in Clearance controllers are customizable. If you want to redirect a user to a specific route after signing in, overwrite the "url_after_create" method in the SessionsController:
 
-<pre><code>class SessionsController < ApplicationController
-  include Clearance::App::Controllers::SessionsController
-
+<pre><code>class SessionsController < Clearance::SessionsController
   private
     def url_after_create
       new_blog_post_path
@@ -83,7 +73,7 @@ Say you want to add a last_signed_in_at attribute to your User model. You would 
 Clearance has a method named sign_user_in that you can overwrite with that logic. Be sure to call sign_in(user) at the end (and write tests!).
 
 <pre><code>class ApplicationController < ActionController::Base
-  include Clearance::App::Controllers::ApplicationController
+  include Clearance::Authentication
 
   private
     def sign_user_in(user)
