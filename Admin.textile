@@ -3,3 +3,11 @@ Adding roles such as "admin" is outside the scope of Clearance. However, it is e
 h2. Example implementations
 
 * "jerry/clearance_admins":http://github.com/jerry/clearance_admins
+
+h2. Prefix routes
+
+You may also want to prefix your routes:
+
+<pre><code>map.with_options :path_prefix => '/admin' do |map|
+   Clearance::Routes.draw(map)
+end</code></pre>
