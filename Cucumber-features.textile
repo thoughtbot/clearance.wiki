@@ -1,33 +1,50 @@
-Acceptance testing with Cucumber provides nice Outside-In development, starting from the user interface. We recommend running the Cucumber features generator for Clearance for maximum test coverage.
+h2. Cucumber Features
 
-h2. Cucumber installation
+As your app evolves, you want to know that authentication still works. Clearance's opinion is that you should test its integration with your app using "Cucumber":http://cukes.info/.
 
-Follow the instructions on the "Cucumber wiki":http://wiki.github.com/aslakhellesoy/cucumber/ruby-on-rails. Usually, this entails installing the gems and then running:
+In config/environments/test.rb:
 
-    ruby script/generate cucumber
+<pre>
+config.gem 'webrat',
+  :version => '= 0.4.4'
+config.gem 'cucumber',
+  :version => '= 0.3.0'
+config.gem 'thoughtbot-factory_girl',
+  :lib     => 'factory_girl',
+  :source  => "http://gems.github.com", 
+  :version => '1.2.1'
+</pre>
 
-h2. Cucumber features generator
+Vendor the gems:
 
-Run the Cucumber features generator that comes with Clearance:
+<pre>
+rake gems:install RAILS_ENV=test
+rake gems:unpack  RAILS_ENV=test
+</pre>
 
-    script/generate clearance_features
+We don't vendor nokogiri due to its native extensions, so install it normally on your machine:
 
-This will create some step definitions and four features:
+@sudo gem install nokogiri@
 
-* Sign up (includes email confirmation)
-* Sign in
-* Sign out
-* Reset password
+Run the Cucumber generator (if you haven't already) and Clearance's feature generator:
 
-You will likely be asked if you want to overwrite the paths.rb file. If you're on a fresh app and have no paths, overwrite the file. Otherwise, you will need to add these paths:
+<pre>
+script/generate cucumber
+script/generate clearance_features
+</pre>
 
-    when /the homepage/i
-      root_path
-    when /the sign up page/i
-      new_user_path
-    when /the sign in page/i
-      new_session_path
-    when /the password reset request page/i
-      new_password_path
+All of the files generated should be new with the exception of the features/support/paths.rb file. If you have not modified your paths.rb then you will be okay to replace it with this one. If you need to keep your paths.rb file then add these locations in your paths.rb manually:
 
-Finally, make sure to set the @HOST@ constant in your @features/support/env.rb@ if it's not set in your @config/environment.rb@. Cucumber doesn't seem to load the @config/environments/test.rb@ file if it's set there.
+<pre>
+def path_to(page_name)
+  case page_name
+   ...
+  when /the sign up page/i
+   new_user_path
+  when /the sign in page/i
+   new_session_path
+  when /the password reset request page/i
+   new_password_path
+  ...
+end
+</pre>
