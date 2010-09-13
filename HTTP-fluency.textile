@@ -25,7 +25,7 @@ In layman's terms:
 bq. "The request was a legal request, but the server is refusing to respond to it.<br />
 Unlike a 401 Unauthorized response, authenticating will make no difference."
 
-<img src="http://giantrobots.thoughtbot.com/assets/2009/2/22/forbdden_kiss.jpg" style="float:right;" />The response is "403 Forbidden":http://en.wikipedia.org/wiki/HTTP_403 "out of the box" with Clearance when:
+<img src="http://giantrobots.thoughtbot.com/assets/2009/2/22/forbdden_kiss.jpg" style="float:right; padding: 5px;" />The response is "403 Forbidden":http://en.wikipedia.org/wiki/HTTP_403 "out of the box" with Clearance when:
 
 * A user tries to confirm a user with confirmed email.
 * A user tries to confirm a user without a token.
@@ -81,5 +81,3 @@ h2. What to test, where
 h2. Attribution
 
 These ideas were lifted from the good work coming out of the "Merb":http://merbivore.com community. The implementation was driven out through conversations with Tim Pope, Joe Ferris, Mike Burns, and Jason Morrison.
-
-"Clearance is on github":http://github.com/thoughtbot/clearance.
