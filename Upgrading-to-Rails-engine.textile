@@ -1,4 +1,24 @@
-Remove include Clearance::TestHelper
+h2. User model
+
+In your User model, change:
+
+    include Clearance::Model
+
+to:
+
+    include Clearance::User
+
+h2. ApplicationController
+
+In your ApplicationController, change:
+
+    include Clearance::App::Controllers::ApplicationController
+
+to:
+
+    include Clearance::Authentication
+
+h2. Controllers
 
 If you've added edit, update, show, index, or destroy actions to the controller, change:
 
@@ -13,21 +33,11 @@ To:
 
 Otherwise, delete it. Same for SessionsController, although it is more likely that you can completely delete the SessionsController and app/views/sessions directory in your app.
 
-In your User model, change:
+h2. Tests
 
-    include Clearance::Model
+In test/test_helper.rb, delete:
 
-to:
-
-    include Clearance::User
-
-In your ApplicationController, change:
-
-    include Clearance::App::Controllers::ApplicationController
-
-to:
-
-    include Clearance::Authentication
+    include Clearance::TestHelper
 
 In test/unit/user_test.rb, delete:
 
