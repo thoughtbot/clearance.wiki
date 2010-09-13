@@ -1,4 +1,4 @@
-<h1 style="background: url('http://media.tumblr.com/1TEAMALpseh5xzf0Jt6bcwSMo1_400.png') no-repeat; padding-left: 65px; height: 70px; padding-top: 12px !important;">clearance</h1>
+<img src="http://media.tumblr.com/1TEAMALpseh5xzf0Jt6bcwSMo1_400.png" alt="Suspenders Boy" />
 
 Rails authentication with email & password.
 
