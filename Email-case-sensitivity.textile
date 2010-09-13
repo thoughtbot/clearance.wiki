@@ -1,11 +1,21 @@
-We made the decision that:
+When a User signs up using Clearance, their email will be stored in the case they enter. By default, the email column is a simple string type. It does not use the :binary option provided by Rails.
 
-* meeting the "RFC 5321 specification":http://en.wikipedia.org/wiki/E-mail_address for email and
-* keeping the database index intact
+This means that all MySQL SELECTs are *case-insenstive*. So, when a User signs in, if they type a different case than is actually stored, it will still find the User.
 
-outweighed potential end user problems of case insensitivity.
+We made this design decision in Clearance so that:
 
-If you prefer the other side of the tradeoff, you can add a downcase_email callback in your User model:
+* the end user experience works as expected
+* the code is as light as possible
+* if you care about meeting the "RFC 5321 specification":http://en.wikipedia.org/wiki/E-mail_address for email, you can override Clearance's defaults and
+* the database index on email and password is intact
+
+h2. Know your database
+
+We (thoughtbot) almost exclusively work with MySQL databases. If you are using a different database, please be aware of how Clearance is handling email case sensitivity.
+
+h2. Tighter control
+
+If you prefer tighter control over case sensitivity, you can add a downcase_email callback in your User model:
 
 <pre><code>before_save :downcase_email
 
@@ -14,6 +24,8 @@ protected
 def downcase_email
   self.email = email.to_s.downcase
 end</code></pre>
+
+Nothing in Clearance will stop you from doing this.
 
 h2. Database index
 
