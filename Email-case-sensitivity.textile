@@ -3,7 +3,7 @@ We made the decision that:
 * meeting the "RFC 5321 specification":http://en.wikipedia.org/wiki/E-mail_address for email and
 * keeping the database index intact
 
-outweighed potential end user problems.
+outweighed potential end user problems of case insensitivity.
 
 If you prefer the other side of the tradeoff, you can add a downcase_email callback in your User model:
 
