@@ -38,9 +38,13 @@ In config/environments/test.rb, config/environments/cucumber.rb (if you're runni
 
 In production.rb it must be the actual host your application is deployed to.
 
-In config/environment.rb:
+In config/initializers/clearance.rb (Add this file if upgrading from earlier versions). Add or alter the following code to reflect the email address that messages from the clearance authentication system within your app will come from 
 
-<code>DO_NOT_REPLY = "donotreply@example.com"</code>
+<pre>
+Clearance.configure do |config|
+  config.mailer_sender = 'donotreply@example.com'
+end
+</pre>
 
 Define root_url to *something* in your config/routes.rb:
 
