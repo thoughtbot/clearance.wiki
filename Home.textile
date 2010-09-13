@@ -16,7 +16,7 @@ h2. Extending Clearance
 
 * "Sign up, sign in by username":http://wiki.github.com/thoughtbot/clearance/sign-up-sign-in-with-user-name
 * "Admin section":http://wiki.github.com/thoughtbot/clearance/admin
-* Beta codes
+* "Invites and Clearance":http://wiki.github.com/thoughtbot/clearance/invites-and-clearance
 
 h2. Gotchas
 
