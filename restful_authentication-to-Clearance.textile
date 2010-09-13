@@ -17,6 +17,8 @@ class CreateOrUpdateUsersWithClearanceColumns < ActiveRecord::Migration
     add_index :users, [:id, :token]
     add_index :users, :email
     add_index :users, :token
+
+    User.all.each { |u| u.update_attribute(:email_confirmed, true) unless u.activation_code }
   end
 
   def self.down
