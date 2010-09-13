@@ -1,5 +1,13 @@
 If you have used an older version of Clearance and wish to upgrade your app to version 0.8.5, there are a couple of things you should know. (All examples are from converting a 0.7.0 Clearance gem to 
 
+h2. Clean up your system
+
+<pre><code>
+sudo gem uninstall clearance
+</code></pre>
+
+Uninstall all versions.
+
 h2. The gem is now on Gemcutter
 
 No surprise obviously, just put this snippet in your config/environment.rb file
@@ -7,10 +15,11 @@ No surprise obviously, just put this snippet in your config/environment.rb file
 config.gem 'clearance', :version => '0.8.5'
 </code></pre>
 
-h2. Run Generator script
+h2. Run generator
 
 As the README states, run the following in console:
 <pre><code>
+rake db:migrate
 script/generate clearance
 </code></pre>
 
@@ -21,23 +30,6 @@ h2. The migration columns have changed
 Generate a migration file using
 <pre><code>
 script/generate migration ChangeAndAddColumnsToUsers
-</code></pre>
-Feel free to use this snippet below to cut and paste into your new migration (At time of writing the script/generate clearance wasn't working for me)
-<pre><code>
-class ChangeAndAddColumnsToUsers < ActiveRecord::Migration #your migration name will be different, so change this.
-  def self.up
-    add_column :users, :remember_token, :string, :limit => 128
-    rename_column :users, :token, :confirmation_token
-    remove_column :users, :token_expires_at
-    add_index :users, [:id, :confirmation_token]
-    add_index :users, :remember_token
-  end
-
-  def self.down
-    rename_column :users, :confirmation_token, :token
-    remove_column :users, :remember_token
-  end
-end
 </code></pre>
 
 You'll notice we got rid of the token_expires_at column.  It hadn't hurt my deployment to my app, but your mileage may vary. feel free to delete that line if you are scared it will hurt something.
@@ -50,19 +42,3 @@ attr_accessible :email, :password, :password_confirmation
 </code></pre>
 
 If Clearance is giving you mass assignment errors, this snippet above answers the "why" they are happening.
-
-h2.  Configure your Routes
-
-Unless you are using the default views in your app, chances are  you changed them to make the sign in process suit your app.
-With the new routing protocol used in 0.8.5, you'll need to make sure that any routes you 'customized' appear before the default call, as shown below:
-<pre><code>
-#in your routes.rb file
-  map.sign_up  'sign_up', :controller => 'users', :action     => 'new'
-  map.sign_in  'sign_in', :controller => 'sessions', :action     => 'new'
-  map.sign_out 'sign_out', :controller => 'sessions', :action     => 'destroy', :method     => :delete
-  map.session 'session', :controller => 'sessions', :action => 'create', :method => :post
-  map.resources :users, :only => [:new, :create]
- Clearance::Routes.draw(map)
-</code></pre>
-
-Notice that the customized routes are above the default Draw line.  This will help you if you use ssl_requirement for using clearance and ssl together.
