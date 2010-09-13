@@ -41,7 +41,13 @@ You can delete app/models/clearance_mailer.rb and app/views/clearance_mailer.
 
 h2. Routes
 
-Check the <code>config/routes.rb</code> file in Clearance. Remove any routes in your app that are included by Clearance.
+Check the <code>config/clearance_routes.rb</code> file in Clearance. Remove any routes in your app that are included by Clearance. That may include:
+
+<pre><code>ActionController::Routing::Routes.draw do |map|
+ map.resources :users, :has_one => [:password, :confirmation]
+ map.resource :session
+ map.resources :passwords
+end</code></pre>
 
 If you have a shortcut route like this:
 
@@ -56,6 +62,8 @@ Change it to:
   m.sign_in  '/sign_in',  :action => 'new'
   m.sign_out '/sign_out', :action => 'destroy'
 end</code></pre>
+
+If you've extended any of these actions in your app (such as adding a <code>users#edit</code> action), you'll need to override the routes from within your app. So, in that example, you'd need <code>map.resources :users</code> in your app's routes file.
 
 h2. Tests
 
