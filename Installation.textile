@@ -8,7 +8,7 @@ In config/environment.rb:
 config.gem "thoughtbot-clearance", 
   :lib     => 'clearance', 
   :source  => 'http://gems.github.com', 
-  :version => '0.6.7'
+  :version => '0.7.0'
 </pre>
 
 Vendor the gem:
@@ -48,4 +48,4 @@ Define root_url to *something* in your config/routes.rb:
 
 h2. Integration with Suspenders
 
-Clearance is based on the same conventions and tools as "Suspenders":http://github.com/thoughtbot/suspenders If you use it, you already have some configuration.
+Clearance is in "Suspenders":http://github.com/thoughtbot/suspenders If you use it, you already have all the configuration.
