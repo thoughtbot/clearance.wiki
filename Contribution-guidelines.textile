@@ -5,7 +5,7 @@ h2. How To Contribute
     * Commit away, push that up (@git push your_remote awesome_feature@)
     * Create a new "GitHub Issue":http://github.com/thoughtbot/clearance/issues with the commit, asking for review.
 
-If you’re looking for things to hack on, please check GitHub Issues. If you’ve found bugs or have feature ideas don’t be afraid to pipe up and ask the "mailing list":http://groups.google.com/group/clearance or IRC channel (#clearance on irc.freenode.net) about them.
+If you’re looking for things to hack on, please check GitHub Issues. If you’ve found bugs or have feature ideas don’t be afraid to pipe up and ask the "mailing list":http://groups.google.com/group/clearance or IRC channel (#thoughtbot on irc.freenode.net) about them.
 
 h2. Acceptance
 
