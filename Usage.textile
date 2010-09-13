@@ -34,7 +34,7 @@ h2. Usage: mass assignment
 Please note that all User attributes except email, password and password_confirmation are protected from mass assignment by default. Use attr_accessible to enable it for your custom attributes.
 
 <pre><code>class User < ActiveRecord::Base
-  include Clearance::App::Models::User
+  include Clearance::User
   attr_accessible :first_name, :last_name
 end
 </code></pre>
