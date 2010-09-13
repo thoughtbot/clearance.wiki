@@ -61,6 +61,6 @@ which is then rendered inside the body tag of your application layout:
 
 h2. Cucumber features
 
-The Cucumber features use "Factory Girl":http://thoughtbot.com/projects/factory_girl 1.2.1.
+The Cucumber features use "Factory Girl":http://thoughtbot.com/projects/factory_girl.
 
 The generator will create a user factory in test/factories/clearance.rb.
