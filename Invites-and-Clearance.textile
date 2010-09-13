@@ -12,7 +12,7 @@ In layman's terms:
 
 Invitation codes are useful for controlling the number of accounts created in a new web service. This is especially important since it will allow a team to roll out fixes and enhancements and respond to user feedback in a timely fashion, ultimately delivering users the best possible experience.
 
-By default, Clearance let's anyone sign up for a new account. The next two sections will describe how to override that behavior.
+By default, Clearance lets anyone sign up for a new account. The next two sections will describe how to override that behavior.
 
 h2. Requiring an invite code
 
