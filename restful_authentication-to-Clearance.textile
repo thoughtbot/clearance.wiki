@@ -68,4 +68,11 @@ end
 
 h1. Updating Controllers
 
-Coming soon!
+I used @logged_in?@ extensively and most likely will continue to just for consistency, so I had to add this to my @ApplicationController@:
+
+<pre>
+alias_method :logged_in?, :signed_in?
+helper_method :logged_in?
+</pre>
+
+Also make sure you bring over any other methods you stuck into @lib/authenticated_system.rb@ that were not in there originally. I built in some role checks in there that I had to dredge up. Other than this, I didn't have many other issues updating the controllers.
