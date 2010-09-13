@@ -40,7 +40,7 @@ The constant is used by mailers to generate URLs in emails.
 
 In config/environment.rb:
 
-@DO_NOT_REPLY = "donotreply@example.com"@
+<code>DO_NOT_REPLY = "donotreply@example.com"</code>
 
 Define root_url to *something* in your config/routes.rb:
 
