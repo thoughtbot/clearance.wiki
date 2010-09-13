@@ -58,27 +58,30 @@ Where the <code>access_for_admin</code> method contains logic that enforces an a
 
 To send emails, we'll need to add a few routes: <code>send_invitation</code> and <code>redeem_invitation</code>:
 
-    map.send_invitation '/send_invitation/:id', :controller => "invites", :action => "send_invitation"
-    map.redeem_invitation '/signup/:invite_code', :controller => 'users', :action => 'new'
+<pre><code>map.send_invitation '/send_invitation/:id', :controller => "invites", :action => "send_invitation"
+map.redeem_invitation '/signup/:invite_code', :controller => 'users', :action => 'new'
+</code></pre>
 
 Where the <code>send_invitation</code> action looks like this:
 
-    def send_invitation
-      @invite = Invite.find(params[:id])
-      @invite.invite!
-      Mailer.deliver_invitation(@invite)
-      flash[:notice] = "Invite sent to #{@invite.email}"
-      redirect_to(invites_url)
-    end
+<pre><code>def send_invitation
+  @invite = Invite.find(params[:id])
+  @invite.invite!
+  Mailer.deliver_invitation(@invite)
+  flash[:notice] = "Invite sent to #{@invite.email}"
+  redirect_to(invites_url)
+end
+</code></pre>
 
 And <code>Mailer</code>'s <code>invitation</code> method looks like this:
 
-    def invitation(invite)
-      from       DO_NOT_REPLY
-      recipients invite.email
-      subject    "Welcome to S3 Analytics"
-      body       :invite => invite
-    end
+<pre><code>def invitation(invite)
+  from       DO_NOT_REPLY
+  recipients invite.email
+  subject    "Welcome to S3 Analytics"
+  body       :invite => invite
+end
+</code></pre>
 
 And the corresponding HTML partial is a friendly email containing a URL to the invite redemption page:
 
