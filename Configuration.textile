@@ -9,3 +9,5 @@ For example:
   config.mailer_sender     = 'me@example.com'
   config.cookie_expiration = lambda { 2.weeks.from_now.utc }
 end</code></pre>
+
+The default value for cookie_expiration is 1 year. A session cookie can be created by passing nil inside the block.
