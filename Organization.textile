@@ -1,23 +1,17 @@
 h2. Modules
 
-Clearance works by mixing behavior into tests, controllers, and models. For any file that you do not want to overwrite, include the corresponding Clearance module. They are namespaced exactly like the directory structure of a Rails app.
+Clearance is a Rails engine but it also asks the developer to include two modules. This is meant for override-ability.
 
 Application controller example:
 
     class ApplicationController < ActionController::Base
-      include Clearance::App::Controllers::ApplicationController
+       include Clearance::Authentication
     end
 
 User model example:
 
     class User < ActiveRecord::Base
-      include Clearance::App::Models::User
-    end
-
-User test example:
-
-    class UserTest < Test::Unit::TestCase
-      include Clearance::Test::Unit::UserTest
+      include Clearance::User
     end
 
 h2. The migration    
@@ -50,14 +44,6 @@ Passwords:
     post 'users/:user_id/password'
     get 'users/:user_id/password/edit'
     put 'users/:user_id/password'
-
-Please note that Clearance depends on root_url, so please make sure that it is defined to *something* in your config/routes.rb:
-
-    map.root :controller => 'home'
-
-Please note that Clearance depends on root_url, so please make sure that it is defined to *something* in your config/routes.rb:
-
-    map.root :controller => 'users', :action => 'new'
 
 h2. The flash
 
