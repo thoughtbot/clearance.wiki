@@ -58,9 +58,3 @@ You will need to display the success, failure, and notice flash messages in your
 which is then rendered inside the body tag of your application layout:
 
     <%= render :partial => 'layouts/flashes' -%>
-
-h2. Cucumber features
-
-The Cucumber features use "Factory Girl":http://thoughtbot.com/projects/factory_girl.
-
-The generator will create a user factory in test/factories/clearance.rb.
