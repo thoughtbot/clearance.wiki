@@ -1,6 +1,6 @@
 h1. Clearance
 
-Rails authentication for developers who write tests.
+Rails authentication with email & password.
 
 "We have clearance, Clarence.":http://www.youtube.com/v/mNRXJEE3Nz8
 
@@ -17,8 +17,6 @@ h2. Extending Clearance
 * "Sign up, sign in by username":http://wiki.github.com/thoughtbot/clearance/sign-up-sign-in-with-user-name
 * "Admin section":http://wiki.github.com/thoughtbot/clearance/admin
 * Beta codes
-* Integrating OpenID
-* Account locking
 
 h2. Gotchas
 
