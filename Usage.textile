@@ -70,6 +70,13 @@ Actions that redirect (create, update, and destroy) in Clearance controllers are
 end
 </code></pre>
 
+You'll also need to add an appropriate declaration in your config/routes.rb file to tell your app to use your overriding controller instead of the controller inside Clearance's engine.  Following the example above, to override Clearance's sessions controller, you'd add this to your config/routes.rb file:
+
+<pre><code>
+  map.resource  :session,
+    :only       => [:new, :create, :destroy]
+</code></pre>
+
 There are similar methods in other controllers as well:
 
     UsersController#url_after_create (sign up)
