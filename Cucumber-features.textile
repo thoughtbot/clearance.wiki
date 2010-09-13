@@ -1,6 +1,12 @@
-h2. Cucumber generator
+Acceptance testing with Cucumber provides nice Outside-In development, starting from the user interface. We recommend running the Cucumber features generator for Clearance for maximum test coverage.
 
-In addition to the <code>script/generate clearance</code> generator, there is one to create Cucumber features:
+h2. Cucumber installation
+
+Follow the instructions on the "Cucumber wiki":http://wiki.github.com/aslakhellesoy/cucumber/ruby-on-rails.
+
+h2. Cucumber features generator
+
+Run the Cucumber features generator that comes with Clearance:
 
     script/generate clearance_features
 
