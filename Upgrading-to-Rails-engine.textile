@@ -2,34 +2,34 @@ h2. User model
 
 In your User model, change:
 
-<code>include Clearance::Model</code>
+<pre><code>include Clearance::Model</code></pre>
 
 to:
 
-<code>include Clearance::User</code>
+<pre><code>include Clearance::User</code></pre>
 
 h2. ApplicationController
 
 In your ApplicationController, change:
 
-<code>include Clearance::App::Controllers::ApplicationController</code>
+<pre><code>include Clearance::App::Controllers::ApplicationController</code></pre>
 
 to:
 
-<code>include Clearance::Authentication</code>
+<pre><code>include Clearance::Authentication</code></pre>
 
 h2. Controllers
 
 If you've added edit, update, show, index, or destroy actions to the controller, change:
 
-<code>class UsersController < ApplicationController
+<pre><code>class UsersController < ApplicationController
   include Clearance::UsersController
-end</code>
+end</code></pre>
 
 To:
 
-<code>class UsersController < Clearance::UsersController
-end</code>
+<pre><code>class UsersController < Clearance::UsersController
+end</code></pre>
 
 Otherwise, delete it. Same for SessionsController, although it is more likely that you can completely delete the SessionsController and app/views/sessions directory in your app.
 
@@ -37,16 +37,16 @@ h2. Tests
 
 In test/test_helper.rb, delete:
 
-<code>include Clearance::TestHelper</code>
+<pre><code>include Clearance::TestHelper</code></pre>
 
 In test/unit/user_test.rb, delete:
 
-<code>include Clearance::UserTest</code>
+<pre><code>include Clearance::UserTest</code></pre>
 
 In test/functional/sessions_controller_test.rb, delete:
 
-<code>include Clearance::SessionsControllerTest</code>
+<pre><code>include Clearance::SessionsControllerTest</code></pre>
 
 In test/functional/users_controller_test.rb, delete:
 
-<code>include Clearance::UsersControllerTest</code>
+<pre><code>include Clearance::UsersControllerTest</code></pre>
