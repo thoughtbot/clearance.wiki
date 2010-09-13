@@ -4,39 +4,7 @@ Rails authentication for developers who write tests.
 
 "We have clearance, Clarence.":http://www.youtube.com/v/mNRXJEE3Nz8
 
-h2. Integration with Suspenders
+h2. Table of Contents
 
-Clearance is based on the same conventions and tools as "Suspenders":http://github.com/thoughtbot/suspenders Thus if you use it, you may already have some configuration mentioned below in place.
-
-h2. Gem installation (Rails 2.1+)
-
-In config/environments/test.rb:
-
-    config.gem 'mocha'
-    config.gem 'thoughtbot-shoulda',
-      :lib     => 'shoulda',
-      :source  => "http://gems.github.com", 
-      :version => '>= 2.0.6'
-    config.gem 'thoughtbot-factory_girl',
-      :lib     => 'factory_girl',
-      :source  => "http://gems.github.com", 
-      :version => '>= 1.1.5'
-    config.gem "thoughtbot-clearance", 
-      :lib     => 'clearance', 
-      :source  => 'http://gems.github.com', 
-      :version => '>= 0.3.9'
-
-Then:
-
-    rake gems:install RAILS_ENV=test
-    rake gems:unpack  RAILS_ENV=test
-
-h2. The generator
-
-Make sure the development database exists and run the generator:
-
-    script/generate clearance
-
-A number of files will be created and instructions will be printed.
-
-You may already have some of these files. Don't worry. You'll be asked if you want to overwrite them.
+* "Installation":http://github.com/thoughtbot/clearance/wikis/installation
+* "Usage":http://github.com/thoughtbot/clearance/wikis/usage
