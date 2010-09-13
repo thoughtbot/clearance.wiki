@@ -8,6 +8,7 @@ h2. Basics
 
 * "Installation":http://github.com/thoughtbot/clearance/wikis/installation
 * "Usage":http://github.com/thoughtbot/clearance/wikis/usage
+* "Cucumber features":http://github.com/thoughtbot/clearance/wikis/cucumber-features
 
 h2. Extending Clearance
 
