@@ -4,7 +4,11 @@ Rails authentication for developers who write tests.
 
 "We have clearance, Clarence.":http://www.youtube.com/v/mNRXJEE3Nz8
 
-h2. Table of Contents
+h2. Basics
 
 * "Installation":http://github.com/thoughtbot/clearance/wikis/installation
 * "Usage":http://github.com/thoughtbot/clearance/wikis/usage
+
+h2. Gotchas
+
+* "attr_accessible":http://github.com/thoughtbot/clearance/wikis/attr-accessible
