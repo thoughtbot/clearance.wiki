@@ -10,9 +10,9 @@ Specify the gem dependency in your config/environment.rb file:
 
     Rails::Initializer.run do |config|
       # ...
-      config.gem 'thoughtbot-shoulda', :lib => 'shoulda', :source => "http://gems.github.com"
-      config.gem 'thoughtbot-factory_girl', :lib => 'factory_girl', :source => "http://gems.github.com"
-      config.gem "thoughtbot-clearance", :lib => 'clearance', :source => 'http://gems.github.com/'
+      config.gem 'thoughtbot-shoulda', :lib => 'shoulda', :source => 'http://gems.github.com'
+      config.gem 'thoughtbot-factory_girl', :lib => 'factory_girl', :source => 'http://gems.github.com'
+      config.gem 'thoughtbot-clearance', :lib => 'clearance', :source => 'http://gems.github.com/'
     end
 
 Then:
@@ -44,7 +44,7 @@ In test/test_helper.rb:
 
 h2. Controllers
 
-In app/controllers/application_controller.rb:
+In app/controllers/application.rb:
 
     class ApplicationController < ActionController::Base
       helper :all
