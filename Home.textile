@@ -42,14 +42,6 @@ In test/test_helper.rb:
       include Clearance::TestHelper
     end
 
-h2. User Model
-
-In app/models/user.rb:
-
-    class User < ActiveRecord::Base
-      include Clearance::Models::User
-    end
-
 h2. Controllers
 
 In app/controllers/application_controller.rb:
@@ -58,22 +50,6 @@ In app/controllers/application_controller.rb:
       helper :all
       protect_from_forgery
       include Clearance::ApplicationController
-    end
-
-In app/controllers/sessions_controller.rb:
-
-    class SessionsController < ApplicationController
-      include Clearance::SessionsController
-
-      private
-
-      def url_after_create
-        root_url # the default
-      end
-
-      def url_after_destroy
-        login_url # the default
-      end
     end
 
 h2. Views
