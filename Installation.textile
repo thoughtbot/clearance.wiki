@@ -30,13 +30,13 @@ Run the migration:
 
 @rake db:migrate@
 
-Define a HOST constant in your environment files.
+Configure the host in the default url options for the mailer to generate URLs in emails.
 In config/environments/test.rb, config/environments/cucumber.rb (if you're running cucumber features) and config/environments/development.rb it can be:
 
-@HOST = "localhost"@
+config.action_mailer.default_url_options = { :host => 'localhost:3000' }
+
 
 In production.rb it must be the actual host your application is deployed to.
-The constant is used by mailers to generate URLs in emails.
 
 In config/environment.rb:
 
