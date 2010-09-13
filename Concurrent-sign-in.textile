@@ -1,0 +1,14 @@
+Clearance allows the same user to be signed in on multiple machines at the same time. When a user signs out on one machine, they will be signed out on all machines.
+
+If you want to override this functionality so that a user can only be signed in on one machine at a time, you can override the sign_in method in your ApplicationController like this:
+
+<pre><code>class ApplicationController < ActionController::Base
+  include Clearance::Authentication
+
+  def sign_in(user)
+    user.reset_remember_token! if user
+    super
+  end
+end</code></pre>
+
+This will regenerate a new remember_token upon every sign in -- giving you the desired behavior of signing out anyone with the same credentials.
