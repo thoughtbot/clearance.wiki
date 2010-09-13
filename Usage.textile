@@ -1,6 +1,6 @@
 h2. Write your own tests with Clearance's helpers
 
-<code>sign_in_as</code>, <code>sign_out</code>, <code>should_be_signed_in_as</code>, <code>should_not_be_signed_in</code>, <code>should_deny_access</code>, <code>signed_in_user_context</code>, and more helpers are available in your test suite. Look in vendor/gems/clearance/shoulda_macros for the full list.
+<code>sign_in_as</code>, <code>sign_out</code>, <code>should_deny_access</code> and more helpers are available in your test suite. Look in vendor/gems/clearance/shoulda_macros for the full list.
 
 <pre><code>context "when signed in on GET to new" do
   setup do
@@ -8,28 +8,10 @@ h2. Write your own tests with Clearance's helpers
     sign_in_as @user
     get :new
   end
-  should_be_signed_in_as { @user }
+  should_respond_with :success
 end</code></pre>
 
 h2. Authenticate users for controller actions
-
-Clearance provides shoulda macros such as <code>signed_in_user_context</code>, <code>public_context</code>, and <code>should_deny_access</code>. Most of them are currently Test::Unit-specific.
-
-<pre><code>class WidgetsControllerTest < ActionController::TestCase
-  signed_in_user_context do
-    context 'GET to index' do
-      setup { get :index }
-      should_assign_to :widgets
-    end
-  end
-
-  public_context do
-    context 'GET to index' do
-      setup { get :index }
-      should_deny_access
-    end
-  end
-end</code></pre>
 
 If you want to authenticate users for a controller action, use the <code>authenticate</code> method in a <code>before_filter</code>.
 
@@ -44,7 +26,7 @@ end
 
 h2. Mass assignment
 
-Please note that all User attributes except email, password and password_confirmation are protected from mass assignment by default. Use attr_accessible to enable it for your custom attributes.
+All User attributes except email, password and password_confirmation are protected from mass assignment by default. Use attr_accessible to enable it for your custom attributes.
 
 <pre><code>class User < ActiveRecord::Base
   include Clearance::User
@@ -71,7 +53,7 @@ end
 </code></pre>
 
 You'll also need to add an appropriate declaration in your config/routes.rb file to tell your app to use your overriding controller instead of the controller inside Clearance's engine.  Following the example above, to override Clearance's sessions controller, you'd add this to your config/routes.rb file:
-<pre><code>map.resource  :session, :only       => [:new, :create, :destroy]</code></pre>
+<pre><code>map.resource  :session, :only => [:new, :create, :destroy]</code></pre>
 
 There are similar methods in other controllers as well:
 
@@ -82,20 +64,20 @@ There are similar methods in other controllers as well:
     PasswordsController#url_after_update (password)
     ConfirmationsController#url_after_create (confirmation)
 
-h2. Hooks: sign_user_in
+h2. Hooks: sign_in
 
 Say you want to add a last_signed_in_at attribute to your User model. You would want to update it when the User signs in.
 
-Clearance has a method named sign_user_in that you can overwrite with that logic. Be sure to call sign_in(user) at the end (and write tests!).
+Clearance has a method named sign_in that you can overwrite with that logic. Be sure to write tests!
 
 <pre><code>class ApplicationController < ActionController::Base
   include Clearance::Authentication
 
   private
-    def sign_user_in(user)
+    def sign_in(user)
       # store current time to display "last signed in at" message
       user.update_attribute(:last_signed_in_at, Time.now)
-      sign_in(user)
+      super user
     end
 end
 </code></pre>
