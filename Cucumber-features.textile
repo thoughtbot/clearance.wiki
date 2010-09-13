@@ -1,0 +1,14 @@
+h2. Cucumber generator
+
+In addition to the <code>script/generate clearance</code> generator, there is one to create Cucumber features:
+
+    script/generate clearance_features
+
+This will create the following files:
+
+    exists  features/step_definitions
+    create  features/step_definitions/clearance_steps.rb
+    create  features/sign_in.feature
+    create  features/sign_out.feature
+    create  features/sign_up.feature
+    create  features/password_reset.feature
