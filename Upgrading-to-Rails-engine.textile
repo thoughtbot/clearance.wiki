@@ -20,6 +20,8 @@ to:
 
 h2. Controllers
 
+If you haven't edited PasswordsController or ConfirmationsController, delete them and the app/views/passwords and app/views/confirmations directories.
+
 If you've added edit, update, show, index, or destroy actions to the controller, change:
 
 <pre><code>class UsersController < ApplicationController
