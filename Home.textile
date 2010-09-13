@@ -1,7 +1,5 @@
 <h1 style="background: url('http://thoughtbot.widgetfinger.com/assets/11/original/icon-clearance60.gif') no-repeat; padding-left: 65px; height: 70px; padding-top: 12px !important;">clearance</h1>
 
-<pre><code>config.gem "thoughtbot-factory_girl", :lib => "factory_girl", :source => "http://gems.github.com"</code></pre>
-
 Rails authentication with email & password.
 
 "We have clearance, Clarence.":http://www.youtube.com/v/mNRXJEE3Nz8
