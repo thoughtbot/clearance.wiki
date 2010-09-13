@@ -28,7 +28,7 @@ Generate a migration file using
 
 You'll notice we got rid of the token_expires_at column.  It hadn't hurt my deployment to my app, but your mileage may vary. feel free to delete that line if you are scared it will hurt something.
 
-h2.  attr_accessible is NO LONGER in the Clearance User Model
+h2.  attr_accessible is NO LONGER in the Clearance::User module
 
 Since it has been removed, you can add that line to your existing User model.  E.g.,
 
