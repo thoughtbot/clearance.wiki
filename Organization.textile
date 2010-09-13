@@ -26,11 +26,30 @@ The generator will also create a migration to add a "users" table and run it. If
 
 h2. Routes
 
-Clearance will add these routes to your routes.rb:
+Clearance will add these routes:
 
-    map.resources :users, :has_one => [:password, :confirmation]
-    map.resource  :session
-    map.resources :passwords
+Users:
+
+    get 'users/new'
+    post 'users'
+
+Confirmations:
+
+    get 'users/:user_id/confirmation/new'
+    post 'users/:user_id/confirmation'
+
+Session:
+
+    get 'session/new'
+    post 'session'
+    delete 'session'
+
+Passwords:
+
+    get 'users/:user_id/password/new'
+    post 'users/:user_id/password'
+    get 'users/:user_id/password/edit'
+    put 'users/:user_id/password'
 
 Please note that Clearance depends on root_url, so please make sure that it is defined to *something* in your config/routes.rb:
 
@@ -39,19 +58,6 @@ Please note that Clearance depends on root_url, so please make sure that it is d
 Please note that Clearance depends on root_url, so please make sure that it is defined to *something* in your config/routes.rb:
 
     map.root :controller => 'users', :action => 'new'
-
-h2. Environments
-
-You need to define HOST constant in your environments files. In config/environments/test.rb and config/environments/development.rb it can be:
-
-    HOST = "localhost"
-
-While in config/environments/production.rb it must be the actual host your application is deployed to because the constant is used by mailers to generate URLs in emails.
-
-In config/environment.rb:
-
-    DO_NOT_REPLY = "donotreply@example.com"
-
 
 h2. The flash
 
@@ -69,7 +75,6 @@ which is then rendered inside the body tag of your application layout:
 
 h2. Tests
 
-The tests use "Shoulda":http://thoughtbot.com/projects/shoulda >= 2.9.1 and "Factory Girl":http://thoughtbot.com/projects/factory_girl >= 1.2.0.
+The tests use "Factory Girl":http://thoughtbot.com/projects/factory_girl >= 1.2.0.
 
-The generator will create a user factory in test/factories/clearance.rb unless
-you have it defined somewhere else.
+The generator will create a user factory in test/factories/clearance.rb.
