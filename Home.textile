@@ -31,3 +31,7 @@ h2. Transitioning authentication
 h2. Questions?
 
 * Ask the "mailing list":http://groups.google.com/group/thoughtbot-clearance
+
+h2. Bugs?
+
+* Open up a "Lighthouse ticket":https://thoughtbot.lighthouseapp.com/projects/18503-clearance
