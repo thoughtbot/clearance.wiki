@@ -2,7 +2,9 @@ Acceptance testing with Cucumber provides nice Outside-In development, starting 
 
 h2. Cucumber installation
 
-Follow the instructions on the "Cucumber wiki":http://wiki.github.com/aslakhellesoy/cucumber/ruby-on-rails.
+Follow the instructions on the "Cucumber wiki":http://wiki.github.com/aslakhellesoy/cucumber/ruby-on-rails. Usually, this entails installing the gems and then running:
+
+    ruby script/generate cucumber
 
 h2. Cucumber features generator
 
@@ -10,11 +12,20 @@ Run the Cucumber features generator that comes with Clearance:
 
     script/generate clearance_features
 
-This will create the following files:
+This will create some step definitions and four features:
 
-    exists  features/step_definitions
-    create  features/step_definitions/clearance_steps.rb
-    create  features/sign_in.feature
-    create  features/sign_out.feature
-    create  features/sign_up.feature
-    create  features/password_reset.feature
+* Sign up (includes email confirmation)
+* Sign in
+* Sign out
+* Reset password
+
+You will likely be asked if you want to overwrite the paths.rb file. If you're on a fresh app and have no paths, overwrite the file. Otherwise, you will need to add these paths:
+
+    when /the homepage/i
+      root_path
+    when /the sign up page/i
+      new_user_path
+    when /the sign in page/i
+      new_session_path
+    when /the password reset request page/i
+      new_password_path
