@@ -29,3 +29,5 @@ You will likely be asked if you want to overwrite the paths.rb file. If you're o
       new_session_path
     when /the password reset request page/i
       new_password_path
+
+Finally, make sure to set the @HOST@ constant in your @features/support/env.rb@ if it's not set in your @config/environment.rb@. Cucumber doesn't seem to load the @config/environments/test.rb@ file if it's set there.
