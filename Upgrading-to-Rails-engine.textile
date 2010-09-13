@@ -62,7 +62,11 @@ h2. If you've got a really old version of Clearance...
 You'll also want to find and replace instances of:
 
 * logged_in? with signed_in?
-* login_as with signed_in_as
+* login_as with sign_in_as
 * crypted_password with encrypted_password
 * remember_token with token
 * remember_token_expires_at with token_expires_at
+
+We suggest using <code>ack</code> to search through files.
+
+<pre><code>curl http://ack.googlecode.com/svn/tags/latest/ack > ~/bin/ack && chmod 0755 !$</code></pre>
