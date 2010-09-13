@@ -92,3 +92,25 @@ h2. Tests
 The tests use "Factory Girl":http://thoughtbot.com/projects/factory_girl >= 1.2.1. 
 
 The generator will create a user factory in test/factories/clearance.rb.
+
+h2. Getting started
+
+If you did not already have a User model, be sure to run the new migration created by the Clearance installation. 
+
+Generally on a new installation you can find the provided default pages by browsing to the following URLs (Be sure to change the host and port to that of your own):
+
+Create a new user:
+
+     http://localhost:3000/users/new
+
+Login: 
+
+     http://localhost:3000/session/new
+
+Reset Password:
+
+     http://localhost:3000/passwords/new
+
+Providing your customised look to these pages is simply a case of creating a users/sessions/passwords directory in your views folder and placing them there. Refer to the source (app/views) to see the current fields used on the default pages.
+
+For more in-depth details on Clearance, for example, on how to add authentication to specific controllers, see the [[Usage]] guide.
