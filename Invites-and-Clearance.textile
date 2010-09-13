@@ -1,4 +1,6 @@
-Out of the box, Clearance 0.5.5 doesn't ship with support for invitation codes. This wiki entry will describe an approach to implementing invitation codes on Clearance 0.5.5 and Rails 2.3.2.1. The techniques described here were developed while building s3analytics.com and will cover:
+Clearance doesn't support invitation codes but they are easily added.
+
+The techniques described here were developed while building s3analytics.com and will cover:
 
 * Why invitation codes are useful
 * Requiring an invite code
@@ -64,12 +66,12 @@ Where the <code>send_invitation</code> action looks like this:
     def send_invitation
       @invite = Invite.find(params[:id])
       @invite.invite!
-      ClearanceMailer.deliver_invitation(@invite)
+      Mailer.deliver_invitation(@invite)
       flash[:notice] = "Invite sent to #{@invite.email}"
       redirect_to(invites_url)
     end
 
-And <code>ClearanceMailer</code>'s <code>invitation</code> method looks like this:
+And <code>Mailer</code>'s <code>invitation</code> method looks like this:
 
     def invitation(invite)
       from       DO_NOT_REPLY
@@ -92,17 +94,9 @@ To list invites, we're going to add an additional column to the index view on th
       - else
         = link_to 'Invite', send_invitation_path(invite), :confirm => 'Send invitation? ', :method => :post
 
-4. Once we have the emails in place, we'll need to modify the existing <code>UsersController</code> to support invitation based registrations.  We do this by overriding the <code>create</code> action ("See related Gist":http://gist.github.com/85380):
+4. Once we have the emails in place, we'll need to subclass <code>Clearance::UsersController</code> to support invitation based registrations.  We do this by overriding the <code>create</code> action ("See related Gist":http://gist.github.com/85380):
 
 5. And finally, we'll add a form which invites visitors to enter their name and email. I left this bit out since it's pretty much a boilerplate Rails form helper.
-
-h2. Testing the registration process
-
-Overriding the <code>UsersController</code>'s <code>create</code> method, will break a bunch of Clearance's built-in User controller tests.  To stop this from happening, we need to monkey-patch the related test in Clearance and add our own customized tests in.
-
-To see how that's done, check out the "UsersControllerTest gist":http://gist.github.com/85381.
-
-This technique overrides an internal Clearance method called <code>should_create_user_successfully</code>, which will cease to work if Clearance changes it's internal method calls.  As I mentioned in "this Clearance thread":http://groups.google.com/group/thoughtbot-clearance/browse_thread/thread/ffa78cf51135c410, this method is kind of hackety, but considering the options, a reasonable compromise.
 
 h2. Attribution
 
