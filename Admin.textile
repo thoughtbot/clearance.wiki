@@ -1,8 +1,8 @@
 Adding roles such as "admin" is outside the scope of Clearance. However, it is easy to add an admin section.
 
-h2. Example implementations
+h2. Gems
 
-* "jerry/clearance_admins":http://github.com/jerry/clearance_admins
+* "disruptive/captain_oveur":http://github.com/disruptive/captain_oveur -- Do you like movies about gladiators or Clearance-based authentication? If you do, you and "Captain Oveur":http://github.com/disruptive/captain_oveur will become fast friends. Running as a machine (like Clearance), Captain Oveur adds user-management tools and admin authentication to make flights of web development smoother. Tested with Rails 2.3.5 and Clearance 0.8.8. 
 
 h2. Prefix routes
 
