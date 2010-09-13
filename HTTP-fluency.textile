@@ -3,7 +3,7 @@ Clearance tries to be fluent in HTTP. That means a few things:
 * Know when to return which HTTP status codes.
 * Know when to raise errors.
 
-h2. 401 Unauthorized
+h2. "401 Unauthorized":http://en.wikipedia.org/wiki/List_of_HTTP_status_codes#4xx_Client_Error
 
 In laymen's terms:
 
@@ -18,7 +18,7 @@ If you protect an action with <code>before_filter :authenticate</code> in your a
 
 * A user who is not signed in tries to access that action.
 
-h2. 403 Forbidden
+h2. "403 Forbidden":http://en.wikipedia.org/wiki/HTTP_403
 
 In laymen's terms:
 
@@ -75,6 +75,8 @@ _Note:_ One could argue that Rails could provide a mapping like this for all HTT
 
 h2. What to test, where
 
+* Assert that the <code>ActionController::Forbidden</code> error is raised in your functional (or controller) tests.
+* Assert the response is 403 Forbidden in your acceptance tests with a tool such as "Cucumber":http://github.com/aslakhellesoy/cucumber/tree/master 
 
 h2. Attribution
 
