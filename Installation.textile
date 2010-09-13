@@ -33,7 +33,7 @@ Run the migration:
 Configure the host in the default url options for the mailer to generate URLs in emails.
 In config/environments/test.rb, config/environments/cucumber.rb (if you're running cucumber features) and config/environments/development.rb it can be:
 
-config.action_mailer.default_url_options = { :host => 'localhost:3000' }
+<code>config.action_mailer.default_url_options = { :host => 'localhost:3000' }</code>
 
 
 In production.rb it must be the actual host your application is deployed to.
