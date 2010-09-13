@@ -6,16 +6,16 @@ We made this design decision in Clearance so that:
 
 * the end user experience works as expected
 * the code is as light as possible
-* if you care about meeting the "RFC 5321 specification":http://en.wikipedia.org/wiki/E-mail_address for email, you can override Clearance's defaults and
+* if you care about meeting the "RFC 5321 specification":http://en.wikipedia.org/wiki/E-mail_address for email, you can override Clearance's defaults
 * the database index on email and password is intact
 
 h2. Know your database
 
 We (thoughtbot) almost exclusively work with MySQL databases. If you are using a different database, please be aware of how Clearance is handling email case sensitivity.
 
-h2. Tighter control
+h2. Overriding: all downcase, all the time?
 
-If you prefer tighter control over case sensitivity, you can add a downcase_email callback in your User model:
+If you prefer tighter control, forcing all writes to the email attribute to be downcased, you can add a downcase_email callback in your User model:
 
 <pre><code>before_save :downcase_email
 
@@ -26,6 +26,15 @@ def downcase_email
 end</code></pre>
 
 Nothing in Clearance will stop you from doing this.
+
+h2. Overriding: meet the RFC 5321 spec?
+
+It is technically possible to have multiple email addresses in a mail server with the same characters in the local-part of different case. See the "RFC 5321 specification":http://en.wikipedia.org/wiki/E-mail_address.
+
+In practice, that is rare. However, if you want to strictly meet the spec, we recommend that you:
+
+* change the email field to use the :binary option
+* add some site copy on your sign up & sign in pages to let the user know their email will be case-sensitive
 
 h2. Database index
 
