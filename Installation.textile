@@ -28,6 +28,7 @@ Then:
     rake gems:unpack 
     rake gems:install RAILS_ENV=test
     rake gems:unpack  RAILS_ENV=test
+
 h2. The generator
 
 Make sure the development database exists and run the generator:
@@ -64,19 +65,6 @@ h2. The migration
 
 The generator will also create a migration to add a "users" table and run it. If the table already exists in the database, the migration will just add fields and indexes that are missing and required by Clearance. If the migration fails, the generator will revert all changes back.
 
-<pre><code>  create_table "users", :force => true do |t|
-    t.string   "email"
-    t.string   "encrypted_password", :limit => 128
-    t.string   "salt",               :limit => 128
-    t.string   "token"
-    t.datetime "token_expires_at"
-    t.boolean  "email_confirmed",                   :default => false, :null => false
-  end
-
-  add_index "users", ["email"], :name => "index_users_on_email"
-  add_index "users", ["id", "token"], :name => "index_users_on_id_and_token"
-  add_index "users", ["token"], :name => "index_users_on_remember_token"</code></pre>
-
 h2. Routes
 
 Clearance will add these routes to your routes.rb:
@@ -103,7 +91,7 @@ In config/environment.rb:
 
 h2. Tests
 
-The tests use "Shoulda":http://thoughtbot.com/projects/shoulda >= 2.0.6 and "Factory Girl":http://thoughtbot.com/projects/factory_girl >= 1.1.5. There needs to be a Clearance module in your test/test_helper.rb:
+The tests use "Shoulda":http://thoughtbot.com/projects/shoulda >= 2.9.1 and "Factory Girl":http://thoughtbot.com/projects/factory_girl >= 1.1.5. There needs to be a Clearance module in your test/test_helper.rb:
 
     class Test::Unit::TestCase
       self.use_transactional_fixtures = true
