@@ -1,8 +1,7 @@
-    
 h2. Usage: mass assignment
 
 Please note that all User attributes except email, password and password_confirmation are protected from mass assignment by default. Use attr_accessible to enable it for your custom attributes.
-    
+
     class User < ActiveRecord::Base
       include Clearance::App::Models::User
       attr_accessible :first_name, :last_name
@@ -24,7 +23,7 @@ To specify where to redirect a user (say you want to have a sign in form on ever
     <% form_for :session, :url => session_path(:return_to => request.request_uri) do |form| %>
 
 h2. Hooks: url_after_create, url_after_update, url_after_destroy
-    
+
 Actions that redirect (create, update, and destroy) in Clearance controllers are customizable. If you want to redirect a user to a specific route after signing in, overwrite the "url_after_create" method in the SessionsController:
 
     class SessionsController < ApplicationController
@@ -44,6 +43,35 @@ There are similar methods in other controllers as well:
     PasswordsController#url_after_update (password)
     ConfirmationsController#url_after_create (confirmation)
 
+h2. Hooks: return_to parameter
+
+To specify where to redirect a user (say you want to have a sign in form on every page and redirect the user to the same page) after he/she signs in, you can add a "return_to" parameter to the request (thanks to "Phillippe":http://www.sivarg.com/2009/01/clearance-coming-from-where-your-were.html for the tip):
+
+    <% form_for :session, :url => session_path(:return_to => request.request_uri) do |form| %>
+
+h2. Hooks: url_after_create, url_after_update, url_after_destroy
+
+Actions that redirect (create, update, and destroy) in Clearance controllers are customizable. If you want to redirect a user to a specific route after signing in, overwrite the "url_after_create" method in the SessionsController:
+
+    class SessionsController < ApplicationController
+      include Clearance::App::Controllers::SessionsController
+
+      private
+
+        def url_after_create
+          new_blog_post_path
+        end
+    end
+
+There are similar methods in other controllers as well:
+
+    UsersController#url_after_create (sign up)
+    SessionsController#url_after_create (sign in)
+    SessionsController#url_after_destroy (sign out)
+    PasswordsController#url_after_create (password request)
+    PasswordsController#url_after_update (password)
+    ConfirmationsController#url_after_create (confirmation)
+
 h2. Hooks: sign_user_in
 
 Say you want to add a last_signed_in_at attribute to your User model. You would want to update it when the User signs in.
@@ -52,10 +80,25 @@ Clearance has a method named sign_user_in that you can overwrite with that logic
 
     class ApplicationController < ActionController::Base
       include Clearance::App::Controllers::ApplicationController
+
       private
-      def sign_user_in(user)
-        # store current time to display "last signed in at" message
-        user.update_attribute(:last_signed_in_at, Time.now)
-        sign_in(user)
-      end
+
+        def sign_user_in(user)
+          # store current time to display "last signed in at" message
+          user.update_attribute(:last_signed_in_at, Time.now)
+          sign_in(user)
+        end
     end 
+
+h2. Write your own tests with Clearance's helpers
+
+sign_in_as, sign_out, should_be_signed_in_as, should_not_be_signed_in, should_deny_access, signed_in_user_context, and more helpers are available in your test suite. Look in vendor/gems/clearance/shoulda_macros for the full list.
+
+<pre><code>context "when signed in on GET to new" do
+  setup do
+    @user = Factory(:email_confirmed_user)
+    sign_in_as @user
+    get :new
+  end
+  should_be_signed_in_as { @user }
+end</code></pre>
