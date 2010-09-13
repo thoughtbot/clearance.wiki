@@ -47,7 +47,7 @@ put 'users/:user_id/password'</code></pre>
 
 h2. The flash
 
-You will need to display the success, failure, and notice flash messages in your layout. We recommend creating an app/layouts/_flashes.html.erb partial similar to the _flashes partial in Suspenders:
+You will need to display the success, failure, and notice flash messages in your layout. We recommend creating an app/views/layouts/_flashes.html.erb partial similar to the _flashes partial in Suspenders:
 
 <pre><code><div id="flash">
   <% flash.each do |key, value| -%>
