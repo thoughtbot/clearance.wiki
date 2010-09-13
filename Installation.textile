@@ -41,9 +41,7 @@ You may already have some of these files. Don't worry. You'll be asked if you wa
 
 h2. Cucumber generator
 
-Acceptance testing is A Good Idea. To truly specify your application from the user perspective, run the Cucumber generator for Clearance (after setting up Cucumber for your app).
-
-    script/generate clearance_features
+See "Cucumber features":http://github.com/thoughtbot/clearance/wikis/cucumber-features
 
 h2. Environments
 
