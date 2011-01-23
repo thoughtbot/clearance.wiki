@@ -1,91 +1,82 @@
-h2. Write your own tests with Clearance's helpers
+## Write your own tests with Clearance's helpers
 
-<code>sign_in_as</code>, <code>sign_out</code>, <code>should_deny_access</code> and more helpers are available in your test suite. Look in vendor/gems/clearance/shoulda_macros for the full list.
+<code>sign_in_as</code>, <code>sign_out</code>, <code>should_deny_access</code> and more helpers are available in your test suite. Look in [shoulda_macros](https://github.com/thoughtbot/clearance/blob/master/lib/clearance/shoulda_macros.rb) for the full list.
 
-<pre><code>context "when signed in on GET to new" do
-  setup do
-    @user = Factory(:email_confirmed_user)
-    sign_in_as @user
-    get :new
-  end
-  should_respond_with :success
-end</code></pre>
+    context "when signed in on GET to new" do
+      setup do
+        @user = Factory(:email_confirmed_user)
+        sign_in_as @user
+        get :new
+      end
+      should_respond_with :success
+    end
 
-h2. Authenticate users for controller actions
+## Authenticate users for controller actions
 
 If you want to authenticate users for a controller action, use the <code>authenticate</code> method in a <code>before_filter</code>.
 
-<pre><code>class WidgetsController < ApplicationController
-  before_filter :authenticate
+    class WidgetsController < ApplicationController
+      before_filter :authenticate
 
-  def index
-    @widgets = Widget.all
-  end
-end
-</code></pre>
+      def index
+        @widgets = Widget.all
+      end
+    end
 
-h2. Mass assignment
+## Hooks: return_to parameter
 
-All User attributes except email, password and password_confirmation are protected from mass assignment by default. Use attr_accessible to enable it for your custom attributes.
-
-<pre><code>class User < ActiveRecord::Base
-  include Clearance::User
-  attr_accessible :first_name, :last_name
-end
-</code></pre>
-
-h2. Hooks: return_to parameter
-
-To specify where to redirect a user (say you want to have a sign in form on every page and redirect the user to the same page) after he/she signs in, you can add a "return_to" parameter to the request (thanks to "Phillippe":http://www.sivarg.com/2009/01/clearance-coming-from-where-your-were.html for the tip):
+To specify where to redirect a user (say you want to have a sign in form on every page and redirect the user to the same page) after he/she signs in, you can add a "return_to" parameter to the request (thanks to [Phillippe](http://www.sivarg.com/2009/01/clearance-coming-from-where-your-were.html for the tip)):
 
 <code><% form_for :session, :url => session_path(:return_to => request.request_uri) do |form| %></code>
 
-h2. Hooks: url_after_create, url_after_update, url_after_destroy
+## Hooks: url_after_create, url_after_update, url_after_destroy
 
 Actions that redirect (create, update, and destroy) in Clearance controllers are customizable. If you want to redirect a user to a specific route after signing in, overwrite the "url_after_create" method:
 
-<pre><code>class SessionsController < Clearance::SessionsController
-  private
-    def url_after_create
-      new_blog_post_path
+    class SessionsController < Clearance::SessionsController
+      protected
+      def url_after_create
+        new_blog_post_path
+      end
     end
-end
-</code></pre>
 
 You'll also need to add an appropriate declaration in your config/routes.rb file to tell your app to use your overriding controller instead of the controller inside Clearance's engine.  Following the example above, to override Clearance's sessions controller, you'd add this to your config/routes.rb file (*before* the Clearance::Routes.draw(map) call):
-<pre><code>map.resource  :session, 
-  :controller => 'sessions', 
-  :only => [:new, :create, :destroy]</code></pre>
 
-You may also need to add code such as the following to your routes.rb:
-<pre><code>  map.sign_out 'sign_out',
-    :controller => 'sessions',
-    :action     => 'destroy',
-    :method     => :delete</code></pre>
+    map.resource  :session,
+      :controller => 'sessions',
+      :only => [:new, :create, :destroy]
+
+You also need to add code such as the following to your routes.rb:
+
+    map.sign_out 'sign_out',
+      :controller => 'sessions',
+      :action     => 'destroy',
+      :method     => :delete
 
 There are similar methods in other controllers as well:
 
 * UsersController#url_after_create (sign up)
 * SessionsController#url_after_create (sign in)
 * SessionsController#url_after_destroy (sign out)
-* PasswordsController#url_after_create (password request)
+* PasswordsController#url_after_create (password reset)
+* PasswordsController#url_after_forbidden (user clicks link in password reset email after resetting)
 * PasswordsController#url_after_update (password)
 * ConfirmationsController#url_after_create (confirmation)
 
-h2. Hooks: sign_in
+## Hooks: sign_in
 
 Say you want to add a last_signed_in_at attribute to your User model. You would want to update it when the User signs in.
 
 Clearance has a method named sign_in that you can overwrite with that logic. Be sure to write tests!
 
-<pre><code>class ApplicationController < ActionController::Base
-  include Clearance::Authentication
+  class ApplicationController < ActionController::Base
+    include Clearance::Authentication
 
-  private
+    protected
+
     def sign_in(user)
       # store current time to display "last signed in at" message
       user.update_attribute(:last_signed_in_at, Time.now)
       super user
     end
-end
-</code></pre>
+  end
