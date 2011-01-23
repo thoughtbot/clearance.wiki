@@ -69,14 +69,14 @@ Say you want to add a last_signed_in_at attribute to your User model. You would 
 
 Clearance has a method named sign_in that you can overwrite with that logic. Be sure to write tests!
 
-  class ApplicationController < ActionController::Base
-    include Clearance::Authentication
+    class ApplicationController < ActionController::Base
+      include Clearance::Authentication
 
-    protected
+      protected
 
-    def sign_in(user)
-      # store current time to display "last signed in at" message
-      user.update_attribute(:last_signed_in_at, Time.now)
-      super user
+      def sign_in(user)
+        # store current time to display "last signed in at" message
+        user.update_attribute(:last_signed_in_at, Time.now)
+        super user
+      end
     end
-  end
