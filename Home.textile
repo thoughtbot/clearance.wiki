@@ -10,7 +10,6 @@ h2. Basics
 * "Usage":http://github.com/thoughtbot/clearance/wikis/usage
 * "Organization":http://github.com/thoughtbot/clearance/wikis/organization
 * "Cucumber features":http://github.com/thoughtbot/clearance/wikis/cucumber-features
-* "HTTP fluency":http://wiki.github.com/thoughtbot/clearance/http-fluency
 
 h2. Extending Clearance
 
