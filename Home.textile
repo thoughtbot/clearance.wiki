@@ -17,6 +17,7 @@ h2. Extending Clearance
 * "Admin section":http://wiki.github.com/thoughtbot/clearance/admin
 * "Invites and Clearance":http://wiki.github.com/thoughtbot/clearance/invites-and-clearance
 * "Concurrent sign in":http://wiki.github.com/thoughtbot/clearance/concurrent-sign-in
+* "Subdomains":http://wiki.github.com/thoughtbot/clearance/Subdomains
 
 h2. Gotchas
 
