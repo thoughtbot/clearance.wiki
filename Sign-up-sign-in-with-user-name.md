@@ -17,7 +17,7 @@ In app/controllers/sessions_controller.rb:
 
     class SessionsController < Clearance::SessionsController
       def create
-        @user = ::User.authenticate(params[:session][:email],
+        @user = ::User.authenticate(params[:session][:username],
                                     params[:session][:password])
         if @user.nil?
           flash_failure_after_create
