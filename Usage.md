@@ -53,6 +53,9 @@ You also need to add code such as the following to your routes.rb:
       :action     => 'destroy',
       :method     => :delete
 
+(Rails 3 version  match '/sign_out' => 'sessions#destroy', :via => :delete )
+
+
 There are similar methods in other controllers as well:
 
 * UsersController#url_after_create (sign up)
