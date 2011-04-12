@@ -19,85 +19,90 @@ h2. Requiring an invite code
 Users require a redeemable Invite to successfully register an account.
 
 1. Create an "invite" resource. In a Rails application, run:
-
-bq. ./script/generate scaffold invite
+@$ ./script/generate scaffold invite@
 
 2. Open up the migration and add the following fields and indexes:
 
-<pre><code>t.string :firstname
+```
+t.string :firstname
 t.string :lastname
 t.string :email
 t.string :invite_code, :limit => 40
 t.datetime :invited_at
 t.datetime :redeemed_at
-</code></pre>
 
-<pre><code>add_index :invites, [:id, :email]
+add_index :invites, [:id, :email]
 add_index :invites, [:id, :invite_code]
-</code></pre>
+```
 
 In layman's terms:
-
-An Invite may only be redeemed once. It keeps track of when an Invite was delivered and when it was redeemed. See how I've further "customized the Invite":http://gist.github.com/90543
+An Invite may only be redeemed once. It keeps track of when an Invite was delivered and when it was redeemed. See how I've further "customized the Invite":http://gist.github.com/90543.
 
 Run the migration:
 
-bq. rake db:migrate
+@$ rake db:migrate@
 
 3. Once we have the Invite model in place, we'll need to modify the existing InvitesController to lockdown actions, send emails, and list invites.
 
 +Lockdown admin actions+
 
-Since we have the rule that anyone should be able to create Invites, but only Admins may modify or delete them, one quick and dirty way we can lock the controller down is with a <code>before_filter</code>, like so:
+Since we have the rule that anyone should be able to create Invites, but only Admins may modify or delete them, one quick and dirty way we can lock the controller down is with a @before_filter@, like so:
 
-    before_filter :access_for_admin, :except => [:new, :create]
+```ruby
+before_filter :access_for_admin, :except => [:new, :create]
+```
 
-Where the <code>access_for_admin</code> method contains logic that enforces an admin policy on a resource. i.e. it uses HTTP 401, or ensures a user has the correct ACL.
+Where the @access_for_admin@ method contains logic that enforces an admin policy on a resource. i.e. it uses HTTP 401, or ensures a user has the correct ACL.
 
 +Sending emails+
 
-To send emails, we'll need to add a few routes: <code>send_invitation</code> and <code>redeem_invitation</code>:
+To send emails, we'll need to add a few routes: @send_invitation@ and @redeem_invitation@:
 
-<pre><code>map.send_invitation '/send_invitation/:id', :controller => "invites", :action => "send_invitation"
+```ruby
+map.send_invitation '/send_invitation/:id', :controller => 'invites', :action => 'send_invitation'
 map.redeem_invitation '/signup/:invite_code', :controller => 'users', :action => 'new'
-</code></pre>
+```
 
-Where the <code>send_invitation</code> action looks like this:
+Where the @send_invitation@ action looks like this:
 
-<pre><code>def send_invitation
+```ruby
+def send_invitation
   @invite = Invite.find(params[:id])
   @invite.invite!
   Mailer.deliver_invitation(@invite)
   flash[:notice] = "Invite sent to #{@invite.email}"
   redirect_to(invites_url)
 end
-</code></pre>
+```
 
-And <code>Mailer</code>'s <code>invitation</code> method looks like this:
+And the Mailer @invitation@ method looks like this:
 
-<pre><code>def invitation(invite)
+```ruby
+def invitation(invite)
   from       DO_NOT_REPLY
   recipients invite.email
   subject    "Welcome to S3 Analytics"
   body       :invite => invite
 end
-</code></pre>
+```
 
 And the corresponding HTML partial is a friendly email containing a URL to the invite redemption page:
-
-    <%= redeem_invitation_url(@invite.invite_code) %>
+```erb
+<%= redeem_invitation_url(@invite.invite_code) %>
+```
 
 +Listing invites+
 
 To list invites, we're going to add an additional column to the index view on the InvitesController. In Haml:
+```haml
+%td
+  - if invite.invited?
+    Invited
+  - else
+    = link_to 'Invite', send_invitation_path(invite), :confirm => 'Send invitation? ', :method => :post
+```
 
-    %td
-      - if invite.invited?
-        Invited
-      - else
-        = link_to 'Invite', send_invitation_path(invite), :confirm => 'Send invitation? ', :method => :post
-
-4. Once we have the emails in place, we'll need to subclass <code>Clearance::UsersController</code> to support invitation based registrations.  We do this by overriding the <code>create</code> action ("See related Gist":http://gist.github.com/85380):
+4. Once we have the emails in place, we'll need to subclass @Clearance::UsersController@ to support invitation based registrations. We do this by overriding the @create@ action ("See related Gist":http://gist.github.com/85380):
 
 5. And finally, we'll add a form which invites visitors to enter their name and email. I left this bit out since it's pretty much a boilerplate Rails form helper.
 
