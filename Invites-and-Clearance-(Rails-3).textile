@@ -41,7 +41,9 @@ end
 ```
 
 In layman's terms:
-An Invite may only be redeemed once. It keeps track of when an Invite was delivered and when it was redeemed. For the full Invite model, see <http://gist.github.com/90543>.
+An Invite may only be redeemed once. It keeps track of when an Invite was delivered and when it was redeemed.
+
+For the full @Invite@ model, see [[http://gist.github.com/90543]].
 
 Run the migration:
 
