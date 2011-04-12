@@ -1,4 +1,4 @@
-**This page contains code for Rails 2. If you want to use invites in Clearance for Rails 3, see [[Invites and Clearance (Rails 3)]].**
+**This page contains code for Rails 2. If yu want to use invites in Clearance for Rails 3, see [[Invites and Clearance (Rails 3)]].**
 
 Clearance doesn't support invitation codes but they are easily added.
 
