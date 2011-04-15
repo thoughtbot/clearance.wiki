@@ -72,7 +72,7 @@ match '/signup/:invite_code' => 'users#new', :as => 'redeem_invitation'
 
 Before we can send email, we have to create a mailer. If you have a mailer already, skip to the "Defining an invite method for our mailer" below.
 To generate the mailer with a dummy @invite@ method:
-@$ rails generate mailer InvitationMailer invite
+@$ rails generate mailer InvitationMailer invite@
 
 **Defining an invite method for our mailer**
 Edit @app/mailers/invitation_mailer.rb@ (or whichever mailer you're using) so that the @invitation@ method looks like this:
