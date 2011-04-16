@@ -1,6 +1,8 @@
-In versions of Clearance prior to 10.4, when a user would sign up, their email was stored in the case they enter. In Clearance 10.4 and higher, their email is stored in lower case.
+In versions of Clearance prior to 10.4, when a user would sign up, their email was stored in the exact case they entered.
 
-For MySQL databases, this change does not really matter, because SELECTs on email were *case-insenstive*. So when a User signs in, even if they type a different case than was actually stored, MySQL will *still find their email*.
+In Clearance 10.4 and higher, their email is stored in lower case no matter what case they enter.
+
+For MySQL databases, this change does not really matter, because SELECTs on email were *case-insenstive* anyway. So when a User signs in, even if they type a different case than was actually stored, MySQL will *still find their email*.
 
 For Postgres databases, the SELECTs were *case-sensitive*. This was a problem in a few cases. The one we saw most frequently was:
 
