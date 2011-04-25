@@ -1,3 +1,5 @@
+The following instructions apply for Clearance >= 0.11.0.
+
 In your model:
 
     class User < ActiveRecord::Base
@@ -13,24 +15,13 @@ In your model:
       end
     end
 
-In app/controllers/sessions_controller.rb:
+In app/controllers/application_controller.rb:
 
-    class SessionsController < Clearance::SessionsController
-      def create
-        @user = ::User.authenticate(params[:session][:username],
-                                    params[:session][:password])
-        if @user.nil?
-          flash_failure_after_create
-          render :template => 'sessions/new', :status => :unauthorized
-        else
-          sign_in(@user)
-          flash_success_after_create
-          redirect_back_or(url_after_create)
-        end
+    class ApplicationController < ActionController::Base
+      include Clearance::Authentication
+      
+      def authenticate(params)
+        User.authenticate(params[:session][:username],
+                          params[:session][:password])
       end
     end
-
-In config/routes.rb:
-
-    resource :session, :only => [:create]
-    match 'sign_in' => 'sessions#create', :via => :post, :as => 'sign_in'
