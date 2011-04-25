@@ -1,6 +1,6 @@
 <img src="http://media.tumblr.com/1TEAMALpseh5xzf0Jt6bcwSMo1_400.png" alt="Suspenders Boy" />
 
-Rails authentication with email & password.
+Rails authentication & authorization with email & password.
 
 "We have clearance, Clarence.":http://www.youtube.com/v/mNRXJEE3Nz8
 
@@ -13,7 +13,7 @@ h2. Basics
 
 h2. Extending Clearance
 
-* "Sign up, sign in with username":http://wiki.github.com/thoughtbot/clearance/sign-up-sign-in-with-user-name
+* "Authenticate with username":https://github.com/thoughtbot/clearance/wiki/Authenticate-with-username
 * "Invites and Clearance":http://wiki.github.com/thoughtbot/clearance/invites-and-clearance
 * "Concurrent sign in":http://wiki.github.com/thoughtbot/clearance/concurrent-sign-in
 * "Subdomains":http://wiki.github.com/thoughtbot/clearance/Subdomains
@@ -26,10 +26,8 @@ h2. Transitioning authentication
 
 * "restful_authentication to Clearance":http://wiki.github.com/thoughtbot/clearance/restful_authentication-to-clearance
 
-h2. Questions?
+h2. Help                                                                                                                                                                    
 
-Ask the "mailing list":http://groups.google.com/group/thoughtbot-clearance, and check out the [[Helpful Links]].
-
-h2. Suggestions, Bugs, Refactoring?
-
-Fork away and create a "Github Issue":http://github.com/thoughtbot/clearance/issues. Please don't send pull requests.
+* "Documentation":http://rdoc.info/gems/clearance at RDoc.info.                                                                                                        
+* "Patches and bugs":http://github.com/thoughtbot/clearance/issues at Github Issues.                                                                                   
+* "Mailing list":http://groups.google.com/group/thoughtbot-clearance at Google Groups.
