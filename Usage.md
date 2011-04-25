@@ -1,3 +1,5 @@
+The following applies to Clearance >= 0.11.0.
+
 ## Write your own tests with Clearance's helpers
 
 <code>sign_in_as</code>, <code>sign_out</code>, <code>should_deny_access</code> and more helpers are available in your test suite. Look in [shoulda_macros](https://github.com/thoughtbot/clearance/blob/master/lib/clearance/shoulda_macros.rb) for the full list.
@@ -11,12 +13,12 @@
       should_respond_with :success
     end
 
-## Authenticate users for controller actions
+## Authorize users for controller actions
 
-If you want to authenticate users for a controller action, use the <code>authenticate</code> method in a <code>before_filter</code>.
+If you want to authorize users for a controller action, use the <code>authorize</code> method in a <code>before_filter</code>.
 
     class WidgetsController < ApplicationController
-      before_filter :authenticate
+      before_filter :authorize
 
       def index
         @widgets = Widget.all
@@ -48,14 +50,7 @@ You'll also need to add an appropriate declaration in your config/routes.rb file
 
 You also need to add code such as the following to your routes.rb:
 
-    map.sign_out 'sign_out',
-      :controller => 'sessions',
-      :action     => 'destroy',
-      :method     => :delete
-
-(Rails 3 version)
     match '/sign_out' => 'sessions#destroy', :via => :delete 
-
 
 There are similar methods in other controllers as well:
 
