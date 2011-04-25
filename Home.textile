@@ -1,5 +1,3 @@
-<img src="http://media.tumblr.com/1TEAMALpseh5xzf0Jt6bcwSMo1_400.png" alt="Suspenders Boy" />
-
 Rails authentication & authorization with email & password.
 
 "We have clearance, Clarence.":http://www.youtube.com/v/mNRXJEE3Nz8
