@@ -20,9 +20,9 @@ h2. Gotchas
 
 * "Email case sensitivity":http://wiki.github.com/thoughtbot/clearance/email-case-sensitivity
 
-h2. Transitioning authentication
+h2. Upgrading authentication
 
-* "restful_authentication to Clearance":http://wiki.github.com/thoughtbot/clearance/restful_authentication-to-clearance
+* "Upgrading Clearance":http://wiki.github.com/thoughtbot/clearance/upgrading-clearance
 
 h2. Help                                                                                                                                                                    
 
