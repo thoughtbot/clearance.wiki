@@ -9,6 +9,10 @@ h2. Basics
 * "Organization":http://github.com/thoughtbot/clearance/wikis/organization
 * "Cucumber features":http://github.com/thoughtbot/clearance/wikis/cucumber-features
 
+h2. Demos
+
+* "Simple read/write movie database":http://clearance-demo.heroku.com/
+
 h2. Extending Clearance
 
 * "Authenticate with username":https://github.com/thoughtbot/clearance/wiki/Authenticate-with-username
@@ -16,13 +20,13 @@ h2. Extending Clearance
 * "Concurrent sign in":http://wiki.github.com/thoughtbot/clearance/concurrent-sign-in
 * "Subdomains":http://wiki.github.com/thoughtbot/clearance/Subdomains
 
-h2. Gotchas
-
-* "Email case sensitivity":http://wiki.github.com/thoughtbot/clearance/email-case-sensitivity
-
 h2. Upgrading authentication
 
 * "Upgrading Clearance":http://wiki.github.com/thoughtbot/clearance/upgrading-clearance
+
+h2. Gotchas
+
+* "Email case sensitivity":http://wiki.github.com/thoughtbot/clearance/email-case-sensitivity
 
 h2. Help                                                                                                                                                                    
 
