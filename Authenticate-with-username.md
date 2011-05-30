@@ -9,7 +9,7 @@ In your model:
         true
       end
       
-      def authenticate(username, password)
+      def self.authenticate(username, password)
         return nil  unless user = find_by_username(username)
         return user if     user.authenticated?(password)
       end
