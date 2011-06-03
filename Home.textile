@@ -1,7 +1,5 @@
 Rails authentication & authorization with email & password.
 
-"We have clearance, Clarence.":http://www.youtube.com/v/mNRXJEE3Nz8
-
 h2. Basics
 
 * "Installation":http://github.com/thoughtbot/clearance (in the README)
