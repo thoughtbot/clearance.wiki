@@ -17,6 +17,7 @@ So, if you upgrading to the latest version of Clearance from an older version of
 * Remove `form.error_messages` in any of your generated `users/new` and `passwords/edit` views.
 * Re-generate the features: `rails g clearance:features`.
 * Change the email fields in any of your generated `users/new`, `sessions/new`, or `passwords/new` views. (necessary only to get features to pass)
+* `require 'shoulda/macros'` becomes `require 'shoulda/testing'`
 
 Write a migration to downcase the existing emails in your users table:
 
