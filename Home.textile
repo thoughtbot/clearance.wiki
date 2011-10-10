@@ -7,10 +7,6 @@ h2. Basics
 * "Organization":http://github.com/thoughtbot/clearance/wikis/organization
 * "Cucumber features":http://github.com/thoughtbot/clearance/wikis/cucumber-features
 
-h2. Demos
-
-* "Simple read/write movie database":http://clearance-demo.heroku.com/
-
 h2. Extending Clearance
 
 * "Authenticate with username":https://github.com/thoughtbot/clearance/wiki/Authenticate-with-username
