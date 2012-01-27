@@ -113,7 +113,7 @@ To list invites, we're going to add an additional column to the index view on th
     = link_to 'Invite', send_invitation_path(invite), :confirm => 'Send invitation? ', :method => :post
 ```
 
-4. Once we have the emails in place, we'll need to subclass @Clearance::UsersController@ to support invitation based registrations. We do this by overriding the @create@ action, as in this gist:&nbsp;[[http://gist.github.com/85380]].
+4. Once we have the emails in place, we'll need to subclass @Clearance::UsersController@ to support invitation based registrations. We do this by overriding the @create@ action, as in this gist:&nbsp;[[https://gist.github.com/1086892]].
 
 5. And finally, we'll add a form which invites visitors to enter their name and email. I left this bit out since it's pretty much a boilerplate Rails form helper.
 
