@@ -2,7 +2,7 @@ The following applies to Clearance >= 0.11.0.
 
 ## Write your own tests with Clearance's helpers
 
-<code>sign_in_as</code>, <code>sign_out</code>, <code>should_deny_access</code> and more helpers are available in your test suite. Look in [shoulda_macros](https://github.com/thoughtbot/clearance/blob/master/lib/clearance/shoulda_macros.rb) for the full list.
+<code>sign_in_as</code>, <code>sign_out</code>, <code>should_deny_access</code> and more helpers are available in your test suite. Look in [helpers.rb](https://github.com/thoughtbot/clearance/blob/master/lib/clearance/testing/helpers.rb) and [deny_access_matcher](https://github.com/thoughtbot/clearance/blob/master/lib/clearance/testing/deny_access_matcher.rb) for the full list.
 
     context "when signed in on GET to new" do
       setup do
