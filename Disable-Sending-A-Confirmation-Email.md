@@ -1,6 +1,6 @@
 # How to Disable the Confirmation Emails
 
-In order to diable the confirmation emails from going out,  you simply need to create an after_create callback method and overwrite the send_confirmation_email method.  
+In order to disable the confirmation emails from going out,  you simply need to create an after_create callback method and overwrite the send_confirmation_email method.  
 
 Put the following code into your User model.  This code below works on the tested application using 0.8.8.
 
