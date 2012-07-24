@@ -23,7 +23,5 @@ h2. Gotchas
 * "Email case sensitivity":http://wiki.github.com/thoughtbot/clearance/email-case-sensitivity
 
 h2. Help                                                                                                                                                                    
-
-* "Documentation":http://rdoc.info/gems/clearance at RDoc.info.                                                                                                        
-* "Patches and bugs":http://github.com/thoughtbot/clearance/issues at Github Issues.                                                                                   
-* "Mailing list":http://groups.google.com/group/thoughtbot-clearance at Google Groups.
+                                                                                                       
+* "Patches and bugs":http://github.com/thoughtbot/clearance/issues at Github Issues.
