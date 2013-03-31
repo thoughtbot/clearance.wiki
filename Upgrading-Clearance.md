@@ -1,3 +1,28 @@
+## Upgrading to Clearance 1.0.x
+
+As of the 1.0.x series of Clearance, the following things are true:
+
+* The module to include in your `ApplicationController` is `Clearance::Controller`, not `Clearance::Authentication`.
+* The default encryption strategy is BCrypt, not SHA1.
+
+To continue using SHA1 in your project, change the config option to this:
+
+```ruby
+Clearance.configure do |config|
+  config.password_strategy = Clearance::PasswordStrategies::SHA1
+end
+```
+
+To transition your users from SHA1 to BCrypt, change the config option to this:
+
+```ruby
+Clearance.configure do |config|
+  config.password_strategy = Clearance::PasswordStrategies::BCryptMigrationFromSHA1
+end
+```
+
+## Upgrading to Clearance 0.11.x
+
 As of the 0.11.x series of Clearance, the following things are true:
 
 * The way to protect your controller actions is via `before_filter :authorize`, not `before_filter :authenticate`.
