@@ -46,11 +46,10 @@ So, if you upgrading to the latest version of Clearance from an older version of
 
 Write a migration to downcase the existing emails in your users table:
 
-    class DowncaseEmails < ActiveRecord::Migration
-      def self.up
-        update "update users set email = LOWER(email)"
-      end
-    
-      def self.down
-      end
-    end
+```ruby
+class DowncaseEmails < ActiveRecord::Migration
+  def up
+    update 'UPDATE users SET email = LOWER(email)'
+  end
+end
+```
