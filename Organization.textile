@@ -58,3 +58,10 @@ You will need to display the success, failure, and notice flash messages in your
 which is then rendered inside the body tag of your application layout:
 
     <%= render :partial => 'layouts/flashes', :locals => { :flash => flash } -%>
+
+h2. Custom layout
+
+If you need to use a custom layout in any of the clearance controllers, but do not want to override actual controllers, putting them into app/controllers directory you can add
+
+<pre><code>Clearance::SessionsController.layout "custom_clearance_layout"</code></pre>
+in your config file.
