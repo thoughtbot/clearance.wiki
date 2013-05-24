@@ -3,7 +3,9 @@
 As of the 1.0.x series of Clearance, the following things are true:
 
 * The module to include in your `ApplicationController` is `Clearance::Controller`, not `Clearance::Authentication`.
+* The return_to path can no longer be provided by request parameters. If you use this functionality, you should instead add a before_filter that sets `session[:return_to]`. You can `grep` your views for `return_to` to determine if you are affected by this change.
 * The default encryption strategy is BCrypt, not SHA1.
+
 
 To continue using SHA1 in your project, change the config option to this:
 
