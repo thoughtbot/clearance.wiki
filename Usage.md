@@ -27,9 +27,9 @@ If you want to authorize users for a controller action, use the <code>authorize<
 
 ## Hooks: return_to parameter
 
-To specify where to redirect a user (say you want to have a sign in form on every page and redirect the user to the same page) after he/she signs in, you can add a "return_to" parameter to the request (thanks to [Phillippe](http://www.sivarg.com/2009/01/clearance-coming-from-where-your-were.html for the tip)):
+Upon successful login, clearance will redirect the user to the page they were denied access, to the default redirect URL configured in the clearance initializer, or the URL specified in an overridden `sessions#url_after_create` method.
 
-<code><% form_for :session, :url => session_path(:return_to => request.request_uri) do |form| %></code>
+If you want to have a sign in form on every page and redirect the user to the same page after sign in, you can add a `before_filter` that sets the `session[:return_to]` value. 
 
 ## Hooks: url_after_create, url_after_update, url_after_destroy
 
