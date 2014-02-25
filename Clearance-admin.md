@@ -1,1 +1,0 @@
-A gem for authorization using clearance
