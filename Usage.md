@@ -71,7 +71,8 @@ Clearance has a method named sign_in that you can overwrite with that logic. Be 
     class ApplicationController < ActionController::Base
       include Clearance::Authentication
 
-      protected
+      # sign_in needs to be public for the `sign_in_as` controller spec helper to work
+      hide_action :sign_in
 
       def sign_in(user)
         # store current time to display "last signed in at" message
