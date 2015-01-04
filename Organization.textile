@@ -5,7 +5,7 @@ Clearance is a Rails engine but it also asks the developer to include two module
 Application controller example:
 
 <pre><code>class ApplicationController < ActionController::Base
-  include Clearance::Authentication
+  include Clearance::Controller
 end</code></pre>
 
 User model example:
