@@ -15,10 +15,10 @@ The following applies to Clearance >= 0.11.0.
 
 ## Authorize users for controller actions
 
-If you want to authorize users for a controller action, use the <code>authorize</code> method in a <code>before_filter</code>.
+If you want to authorize users for a controller action, use the <code>require_login</code> method in a <code>before_filter</code>.
 
     class WidgetsController < ApplicationController
-      before_filter :authorize
+      before_filter :require_login
 
       def index
         @widgets = Widget.all
