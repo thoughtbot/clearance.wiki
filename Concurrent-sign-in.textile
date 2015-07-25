@@ -3,7 +3,7 @@ Clearance allows the same user to be signed in on multiple machines at the same 
 If you want to override this functionality so that a user can only be signed in on one machine at a time, you can override the sign_in method in your ApplicationController like this:
 
 <pre><code>class ApplicationController < ActionController::Base
-  include Clearance::Authentication
+  include Clearance::Controller
 
   def sign_in(user)
     user.reset_remember_token! if user
