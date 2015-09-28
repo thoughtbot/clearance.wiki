@@ -6,3 +6,4 @@ Have a great link about clearance? Edit away and add yours in.
 * "How I switched from acts_as_authenticated to Clearance":http://www.echographia.com/blog/2009/05/23/how-i-switched-from-acts_as_authenticated-to-clearance/
 * "How to Add Simple Permissions into your Simple App":http://railstips.org/2009/4/20/how-to-add-simple-permissions-into-your-simple-app-also-thoughtbot-rules
 * "Sign in with username":http://tumblelog.slobodankovacevic.com/post/97134925/clearance-login-with-username
+* "Simple Rails Authentication with Clearance":http://www.sitepoint.com/simple-rails-authentication-with-clearance/ (24/09/2015, by "@bodrovis":https://github.com/bodrovis)
