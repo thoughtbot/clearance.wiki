@@ -20,6 +20,10 @@ h2. Gotchas
 
 * "Email case sensitivity":http://wiki.github.com/thoughtbot/clearance/email-case-sensitivity
 
+h2. Add-ons
+
+* "AnyLogin easy and quick way to login as any user":https://github.com/igorkasyanchuk/any_login
+
 h2. Help                                                                                                                                                                    
                                                                                                        
 * "Patches and bugs":http://github.com/thoughtbot/clearance/issues at Github Issues.
