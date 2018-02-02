@@ -11,7 +11,6 @@ h2. Extending Clearance
 
 * "Authenticate with username":https://github.com/thoughtbot/clearance/wiki/Authenticate-with-username
 * "Concurrent sign in":http://wiki.github.com/thoughtbot/clearance/concurrent-sign-in
-* "AnyLogin easy and quick way to login as any user":https://github.com/igorkasyanchuk/any_login
 
 h2. Upgrading authentication
 
