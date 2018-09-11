@@ -5,7 +5,7 @@ In this example we'll be using `.test` domain for development, which is provided
 First, you want to make sure that Rails is set to share cookies across subdomains:
 
 ```ruby
-Rails.application.config.session_store :cookie_store, key: '_aixeta_session', domain: {
+Rails.application.config.session_store :cookie_store, key: '_myapp_session', domain: {
   production: '.myapp.com',
   production: '.myapp.test',
   test: '.lvh.me',
