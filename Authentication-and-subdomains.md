@@ -7,7 +7,7 @@ First, you want to make sure that Rails is set to share cookies across subdomain
 ```ruby
 Rails.application.config.session_store :cookie_store, key: '_myapp_session', domain: {
   production: '.myapp.com',
-  production: '.myapp.test',
+  development: '.myapp.test',
   test: '.lvh.me',
 }.fetch(Rails.env.to_sym, :all), tld_length: 2
 ```
