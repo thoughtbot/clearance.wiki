@@ -10,15 +10,15 @@ h2. Basics
 h2. Extending Clearance
 
 * "Authenticate with username":https://github.com/thoughtbot/clearance/wiki/Authenticate-with-username
-* "Concurrent sign in":http://wiki.github.com/thoughtbot/clearance/wiki/concurrent-sign-in
+* "Concurrent sign in":https://github.com/thoughtbot/clearance/wiki/Concurrent-sign-in
 
 h2. Upgrading authentication
 
-* "Upgrading Clearance":http://wiki.github.com/thoughtbot/clearance/wiki/upgrading-clearance
+* "Upgrading Clearance":https://github.com/thoughtbot/clearance/wiki/Upgrading-Clearance
 
 h2. Gotchas
 
-* "Email case sensitivity":http://wiki.github.com/thoughtbot/clearance/wiki/email-case-sensitivity
+* "Email case sensitivity":https://github.com/thoughtbot/clearance/wiki/Email-case-sensitivity
 
 h2. Help                                                                                                                                                                    
                                                                                                        
