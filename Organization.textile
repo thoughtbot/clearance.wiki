@@ -4,15 +4,19 @@ Clearance is a Rails engine but it also asks the developer to include two module
 
 Application controller example:
 
-<pre><code>class ApplicationController < ActionController::Base
+```ruby
+class ApplicationController < ActionController::Base
   include Clearance::Controller
-end</code></pre>
+end
+```
 
 User model example:
 
-<pre><code>class User < ActiveRecord::Base
+```ruby
+class User < ActiveRecord::Base
   include Clearance::User
-end</code></pre>
+end
+```
 
 <h2>The migration</h2>
 
@@ -24,44 +28,57 @@ Clearance will add these routes:
 
 Users:
 
-<pre><code>get 'users/new'
-post 'users'</code></pre>
+```ruby
+get 'users/new'
+post 'users'
+```
 
 Confirmations:
 
-<pre><code>get 'users/:user_id/confirmation/new'
-post 'users/:user_id/confirmation'</code></pre>
+```ruby
+get 'users/:user_id/confirmation/new'
+post 'users/:user_id/confirmation'
+```
 
 Session:
 
-<pre><code>get 'session/new'
+```ruby
+get 'session/new'
 post 'session'
-delete 'session'</code></pre>
+delete 'session'
+```
 
 Passwords:
 
-<pre><code>get 'users/:user_id/password/new'
+```ruby
+get 'users/:user_id/password/new'
 post 'users/:user_id/password'
 get 'users/:user_id/password/edit'
-put 'users/:user_id/password'</code></pre>
+put 'users/:user_id/password'
+```
 
 h2. The flash
 
 You will need to display the success, failure, and notice flash messages in your layout. We recommend creating an app/views/layouts/_flashes.html.erb partial similar to the _flashes partial in Suspenders:
 
-<pre><code><div id="flash">
+```erb
+<div id="flash">
   <% flash.each do |key, value| -%>
     <div id="flash_<%= key -%>"><%= html_escape(value) %></div>
   <% end -%>
-</div></code></pre>
+</div>
+```
 
 which is then rendered inside the body tag of your application layout:
-
-    <%= render :partial => 'layouts/flashes', :locals => { :flash => flash } -%>
+```erb
+<%= render :partial => 'layouts/flashes', :locals => { :flash => flash } -%>
+```
 
 h2. Custom layout
 
 If you need to use a custom layout in any of the clearance controllers, but do not want to override actual controllers, putting them into app/controllers directory you can add
 
-<pre><code>Clearance::SessionsController.layout "custom_clearance_layout"</code></pre>
+```ruby
+Clearance::SessionsController.layout "custom_clearance_layout"
+```
 in your config file.
