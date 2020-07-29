@@ -9,7 +9,7 @@ Clearance is pretty small and simple to grasp in a short time examining the code
 
 https://github.com/thoughtbot/clearance
 
-Since clearance is meant to be "a complete solution" it includes clode that we don't want (routes, controllers, views and mailers). But still it's well designed and flexible enough so we can use it's core in a clean way, ignoring, more or less, the rest. As far as I researched there is no well-mainted and minimalist alternative. Alternatives and reasons why not:
+Since clearance is meant to be "a complete solution" it includes code that we don't want (routes, controllers, views and mailers). But still it's well designed and flexible enough so we can use its core in a clean way, ignoring, more or less, the rest. As far as I researched there is no well-maintained and minimalist alternative. Alternatives and reasons why not:
 
 - Devise: It's a monster with a huge amount of features we don't want. It's true that, on the other hand, Clearance lacks some feature we do want, but they're simple enough to implement ourselves in 30 LOC. Devise is also a more compact complete-solution (with routes, controllers, views and mailers) which makes it difficult to ignore those parts. In particular, the "devise_for" in routes messes up with our translated routes.
 
